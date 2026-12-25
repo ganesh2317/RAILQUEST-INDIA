@@ -21,6 +21,7 @@ export interface TrackSample {
 }
 
 export interface CorridorRoute {
+  passingLine?: CorridorRoute | undefined;
   id: string;
   name: string;
   origin: LocalOrigin;
@@ -226,11 +227,16 @@ export function buildConnectedRouteFromWaypoints(
     const p = wgs84ToLocalMetric(lon, lat, origin, 0);
     let bestD = Infinity;
     let bestS = 0;
-    for (let i = 0; i < points.length; i += 2) {
-      const d = dist3D(p, points[i]!);
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1]!;
+      const b = points[i]!;
+      const span = cumulativeDistances[i]! - cumulativeDistances[i - 1]!;
+      const fraction = Math.max(0, Math.min(1,
+        ((p.x - a.x) * (b.x - a.x) + (p.z - a.z) * (b.z - a.z)) / (span * span)));
+      const d = Math.hypot(p.x - a.x - fraction * (b.x - a.x), p.z - a.z - fraction * (b.z - a.z));
       if (d < bestD) {
         bestD = d;
-        bestS = cumulativeDistances[i]!;
+        bestS = cumulativeDistances[i - 1]! + fraction * span;
       }
     }
     if (bestD <= 450) {
@@ -269,6 +275,16 @@ export function sampleRouteAtDistance(
   lateralOffsetMeters = 0
 ): TrackSample {
   const s = Math.max(0, Math.min(route.totalLengthMeters, distanceMeters));
+  if (route.passingLine && lateralOffsetMeters === 4.8 && s >= 480 && s <= 1700) {
+    const mapped = sampleRouteAtDistance(route.passingLine, s);
+    const weight = Math.min(1, (s - 480) / 45, (1700 - s) / 45);
+    if (weight === 1) return mapped;
+    // Blend the simulated offset only at the ends of the playable double-track section.
+    const base = sampleRouteAtDistance({ ...route, passingLine: undefined }, s, lateralOffsetMeters);
+    base.position.x += weight * (mapped.position.x - base.position.x);
+    base.position.z += weight * (mapped.position.z - base.position.z);
+    return base;
+  }
   const dists = route.cumulativeDistances;
   const pts = route.points;
 
@@ -313,4 +329,58 @@ export function sampleRouteAtDistance(
     right: { x: rx, y: 0, z: rz },
     grade: ty,
   };
+}
+
+// Map the connected neighbouring line north of the Bengaluru throat to main-line
+// chainage. Never bridge a gap if a later OSM export changes this sequence.
+export function attachBengaluruPassingLine(route: CorridorRoute, tracks: TrackFeatureLike[]) {
+  const points: MetricPoint3D[] = [];
+  for (const id of [372083785, 826105516, 55135357, 645645107]) {
+    const way = tracks.find(w => w.properties.osmId === 'way/' + id);
+    if (!way) return;
+    const segment = way.geometry.coordinates.map(([lon, lat]) =>
+      wgs84ToLocalMetric(lon, lat, route.origin, 0)).reverse();
+    if (points.length) {
+      if (dist3D(points[points.length - 1]!, segment[0]!) > 0.01) return;
+      segment.shift();
+    }
+    points.push(...segment);
+  }
+  const distances: number[] = [];
+  for (const point of points) {
+    let best = Infinity;
+    let distance = 0;
+    for (let i = 1; i < route.points.length && route.cumulativeDistances[i]! < 2000; i++) {
+      const a = route.points[i - 1]!;
+      const b = route.points[i]!;
+      const span = dist3D(a, b);
+      const along = ((point.x - a.x) * (b.x - a.x) + (point.z - a.z) * (b.z - a.z)) / span;
+      const d = route.cumulativeDistances[i - 1]! + Math.max(0, Math.min(span, along));
+      const error = dist3D(point, sampleRouteAtDistance(route, d).position);
+      if (error < best) {
+        best = error;
+        distance = d;
+      }
+    }
+    if (distance <= (distances[distances.length - 1] ?? -1)) return;
+    distances.push(distance);
+  }
+  route.passingLine = { ...route, points, cumulativeDistances: distances, totalLengthMeters: distances[distances.length - 1]! };
+}
+
+export function journeyRoute(route: CorridorRoute, direction: 1 | -1, destinationCode: string): CorridorRoute {
+  const length = route.totalLengthMeters;
+  if (direction === -1) {
+    return {
+      ...route,
+      passingLine: undefined,
+      points: route.points.slice().reverse(),
+      cumulativeDistances: route.cumulativeDistances.map(d => length - d).reverse(),
+      stations: route.stations.map(st => ({ ...st, distanceMeters: length - st.distanceMeters })).reverse(),
+    };
+  }
+  if (destinationCode === 'UBL') return route;
+  const end = route.stations.find(st => st.stationCode === destinationCode)?.distanceMeters;
+  if (!end) return route;
+  return { ...route, totalLengthMeters: end, stations: route.stations.filter(st => st.distanceMeters <= end) };
 }

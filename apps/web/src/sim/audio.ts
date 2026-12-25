@@ -10,6 +10,36 @@ export class TrainAudioEngine {
   private rumbleOsc: OscillatorNode | null = null;
   private rumbleGain: GainNode | null = null;
   private muted = false;
+  private ambience?: GainNode;
+  private compressor?: GainNode;
+  private lastPipe = 5;
+  private lastJoint = 0;
+  private releaseUntil = 0;
+
+  initialize(muted: boolean) {
+    this.setMuted(muted);
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const buffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    noise.loop = true;
+    const filter = ctx.createBiquadFilter();
+    filter.frequency.value = 1250;
+    this.ambience = ctx.createGain();
+    this.ambience.gain.value = 0;
+    noise.connect(filter).connect(this.ambience).connect(ctx.destination);
+    noise.start();
+    const pump = ctx.createOscillator();
+    pump.type = 'triangle';
+    pump.frequency.value = 84;
+    this.compressor = ctx.createGain();
+    this.compressor.gain.value = 0;
+    pump.connect(this.compressor).connect(ctx.destination);
+    pump.start();
+  }
 
   private ensureContext(): AudioContext | null {
     if (this.muted || typeof window === 'undefined') return null;
@@ -87,7 +117,7 @@ export class TrainAudioEngine {
     this.hornGain = null;
   }
 
-  updateMotion(speedMs: number, throttleNotch: number): void {
+  updateMotion(speedMs: number, throttleNotch: number, distance: number, pipe: number, cab: boolean, station: boolean): void {
     const ctx = this.ctx;
     if (!ctx || this.muted) return;
 
@@ -106,10 +136,24 @@ export class TrainAudioEngine {
 
     if (this.rumbleOsc && this.rumbleGain) {
       const speedAbs = Math.abs(speedMs);
+      const attenuation = cab ? 0.42 : 1;
+      const time = ctx.currentTime;
+      if (pipe > this.lastPipe) this.releaseUntil = time + 0.35;
+      this.lastPipe = pipe;
+      const releasing = time < this.releaseUntil;
+      const volume = (station ? 0.018 : 0.008) + speedAbs * 0.002 + (releasing ? 0.12 : 0);
+      this.ambience?.gain.setTargetAtTime(volume * attenuation, time, 0.08);
+      this.compressor?.gain.setTargetAtTime(releasing ? 0.032 * attenuation : 0, time, 0.12);
+      const joint = Math.floor(distance / 13);
+      if (joint !== this.lastJoint && speedAbs > 0.5 && this.ambience) {
+        this.ambience.gain.setValueAtTime(0.21 * attenuation, time);
+        this.ambience.gain.setTargetAtTime(volume * attenuation, time, 0.018);
+      }
+      this.lastJoint = joint;
       const targetFreq = 42 + speedAbs * 1.6 + throttleNotch * 2.5;
       const targetVol = speedAbs > 0.2 || throttleNotch > 0 ? Math.min(0.06, 0.015 + speedAbs * 0.0014) : 0;
       this.rumbleOsc.frequency.setTargetAtTime(targetFreq, ctx.currentTime, 0.1);
-      this.rumbleGain.gain.setTargetAtTime(targetVol, ctx.currentTime, 0.1);
+      this.rumbleGain.gain.setTargetAtTime(targetVol * attenuation, ctx.currentTime, 0.1);
     }
   }
 

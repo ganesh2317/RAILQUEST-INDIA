@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { Sky } from 'three/examples/jsm/objects/Sky.js';
+import { landscape } from './landscape.ts';
+import { fittings, batchParts } from './details.ts';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   BROAD_GAUGE_METERS,
@@ -78,16 +79,10 @@ function placeObjectOnTrack(
   reverseFacing = false
 ): void {
   const s = sampleRouteAtDistance(route, distanceMeters, lateralOffsetMeters);
-  obj.position.set(s.position.x, s.position.y, s.position.z);
-  const dir = reverseFacing ? -1 : 1;
-  // Three.js Object3D.lookAt points +Z at target for cameras, but for meshes
-  // our locomotive front is -Z, so we lookAt *behind* when forward-facing!
-  const lookTarget = new THREE.Vector3(
-    s.position.x - s.tangent.x * dir * 10,
-    s.position.y - s.tangent.y * dir * 10,
-    s.position.z - s.tangent.z * dir * 10
-  );
-  obj.lookAt(lookTarget);
+  const rear = sampleRouteAtDistance(route, distanceMeters - 7, lateralOffsetMeters).position;
+  const front = sampleRouteAtDistance(route, distanceMeters + 7, lateralOffsetMeters).position;
+  obj.position.set(s.position.x, s.position.y + 0.245, s.position.z);
+  obj.rotation.y = Math.atan2(rear.x - front.x, rear.z - front.z) + (reverseFacing ? Math.PI : 0);
 }
 
 /**
@@ -95,7 +90,7 @@ function placeObjectOnTrack(
  * along the railway embankment corridor and rises into hills/fields further out.
  */
 function buildKarnatakaTerrainGeometry(): THREE.PlaneGeometry {
-  const geo = new THREE.PlaneGeometry(5200, 5200, 48, 48);
+  const geo = new THREE.PlaneGeometry(5200, 5200, 120, 120);
   geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {
@@ -103,34 +98,9 @@ function buildKarnatakaTerrainGeometry(): THREE.PlaneGeometry {
     const z = pos.getZ(i);
     const distFromCenter = Math.hypot(x, z);
     // Keep inner 80m corridor flat for trackbed & stations, roll gently beyond
-    const blend = Math.max(0, Math.min(1, (distFromCenter - 90) / 260));
+    const blend = Math.max(0, Math.min(1, (distFromCenter - 450) / 600));
     const hill =
-      (Math.sin(x * 0.0045) * Math.cos(z * 0.0042) * 16 +
-        Math.sin(x * 0.012 + z * 0.009) * 5.5 +
-        Math.cos(x * 0.025) * 1.8) *
-      blend;
-    pos.setY(i, -0.32 + Math.max(-1.5, hill));
-  }
-  geo.computeVertexNormals();
-  return geo;
-}
-
-/**
- * Generates a rolling Karnataka Deccan plateau heightfield that stays flat
- * along the railway embankment corridor and rises into hills/fields further out.
- */
-function buildKarnatakaTerrainGeometry(): THREE.PlaneGeometry {
-  const geo = new THREE.PlaneGeometry(5200, 5200, 48, 48);
-  geo.rotateX(-Math.PI / 2);
-  const pos = geo.attributes.position as THREE.BufferAttribute;
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i);
-    const z = pos.getZ(i);
-    const distFromCenter = Math.hypot(x, z);
-    // Keep inner 80m corridor flat for trackbed & stations, roll gently beyond
-    const blend = Math.max(0, Math.min(1, (distFromCenter - 90) / 260));
-    const hill =
-      (Math.sin(x * 0.0045) * Math.cos(z * 0.0042) * 16 +
+      (Math.sin(x * 0.0045) * Math.cos(z * 0.0042) * 115 +
         Math.sin(x * 0.012 + z * 0.009) * 5.5 +
         Math.cos(x * 0.025) * 1.8) *
       blend;
@@ -192,16 +162,20 @@ export class RailwaySimulator3D {
     locoSpec: LocomotiveSimSpec,
     startDistanceMeters: number,
     quality: GraphicsQuality,
+    muted: boolean,
     onTelemetry: (t: SimulatorTelemetry) => void
   ) {
     this.container = container;
     this.route = route;
     this.locoSpec = locoSpec;
     this.quality = quality;
+    this.audio.initialize(muted);
     this.onTelemetry = onTelemetry;
 
+    // A full rake must fit on connected track even at the origin.
+    startDistanceMeters = Math.max(route.passingLine ? 760 : locoSpec.coachCount * 24 + 12, startDistanceMeters);
     this.physicsState = createInitialPhysicsState(startDistanceMeters);
-    this.pbr = createCorridorPbrMaterials();
+    this.pbr = createCorridorPbrMaterials(quality === 'LOW');
 
     this.traffic = new SimulatedTrafficEngine(
       route.totalLengthMeters,
@@ -215,16 +189,16 @@ export class RailwaySimulator3D {
 
     // WebGL Renderer with ACES Filmic Tone Mapping & preset pixel ratio
     this.renderer = new THREE.WebGLRenderer({
-      antialias: quality !== 'LOW',
+      antialias: quality === 'HIGH',
       powerPreference: 'high-performance',
     });
     this.renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio, quality === 'HIGH' ? 2 : quality === 'MEDIUM' ? 1.5 : 1)
+      Math.min(window.devicePixelRatio, quality === 'HIGH' ? 2 : quality === 'MEDIUM' ? 1.25 : 0.6)
     );
     this.renderer.setSize(container.clientWidth, container.clientHeight);
     this.renderer.shadowMap.enabled = quality === 'HIGH';
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.toneMapping = quality === 'LOW' ? THREE.LinearToneMapping : THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.95;
     container.appendChild(this.renderer.domElement);
 
@@ -235,36 +209,12 @@ export class RailwaySimulator3D {
       quality === 'LOW' ? 0.0007 : 0.00038
     );
 
-    const sky = new Sky();
-    sky.scale.setScalar(10000);
-    this.scene.add(sky);
-    const skyUniforms = sky.material.uniforms;
-    skyUniforms['turbidity']!.value = 6.5;
-    skyUniforms['rayleigh']!.value = 2.1;
-    skyUniforms['mieCoefficient']!.value = 0.005;
-    skyUniforms['mieDirectionalG']!.value = 0.82;
-    const sunVec = new THREE.Vector3();
-    sunVec.setFromSphericalCoords(1, THREE.MathUtils.degToRad(62), THREE.MathUtils.degToRad(145));
-    skyUniforms['sunPosition']!.value.copy(sunVec);
-
-    if (quality === 'HIGH') {
-      const pmrem = new THREE.PMREMGenerator(this.renderer);
-      this.pmremRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
-      this.scene.environment = this.pmremRT.texture;
-      pmrem.dispose();
-    }
-
-    const sky = new Sky();
-    sky.scale.setScalar(10000);
-    this.scene.add(sky);
-    const skyUniforms = sky.material.uniforms;
-    skyUniforms['turbidity']!.value = 6.5;
-    skyUniforms['rayleigh']!.value = 2.1;
-    skyUniforms['mieCoefficient']!.value = 0.005;
-    skyUniforms['mieDirectionalG']!.value = 0.82;
-    const sunVec = new THREE.Vector3();
-    sunVec.setFromSphericalCoords(1, THREE.MathUtils.degToRad(62), THREE.MathUtils.degToRad(145));
-    skyUniforms['sunPosition']!.value.copy(sunVec);
+    const sky = new THREE.TextureLoader().load('/textures/sky.jpg');
+    sky.colorSpace = THREE.SRGBColorSpace;
+    sky.mapping = THREE.EquirectangularReflectionMapping;
+    this.scene.background = sky;
+    this.scene.backgroundIntensity = 1.35;
+    const sunVec = new THREE.Vector3(120, 180, 90).normalize();
 
     if (quality === 'HIGH') {
       const pmrem = new THREE.PMREMGenerator(this.renderer);
@@ -281,7 +231,7 @@ export class RailwaySimulator3D {
     );
 
     // Physically based sunlight + sky/ground hemisphere
-    const hemi = new THREE.HemisphereLight('#bae6fd', '#65a30d', 0.75);
+    const hemi = new THREE.HemisphereLight('#eef6ff', '#d2b998', 1.75);
     this.scene.add(hemi);
 
     this.sunLight = new THREE.DirectionalLight('#fff7ed', 2.4);
@@ -291,7 +241,7 @@ export class RailwaySimulator3D {
     this.sunLight.shadow.mapSize.set(shadowRes, shadowRes);
     this.sunLight.shadow.camera.near = 10;
     this.sunLight.shadow.camera.far = 520;
-    const d = 140;
+    const d = 55;
     this.sunLight.shadow.camera.left = -d;
     this.sunLight.shadow.camera.right = d;
     this.sunLight.shadow.camera.top = d;
@@ -307,16 +257,19 @@ export class RailwaySimulator3D {
 
     this.scene.add(this.trackWindowGroup);
 
-    // Player locomotive + 3D Driver Cabin rig + 6 LHB coaches
+    // Player locomotive + 3D Driver Cabin rig + full LHB consist
     this.playerLoco = createLocomotiveMesh(this.locoSpec);
     this.cabRig = createDriverCabinRig();
     this.cabRig.group.visible = false;
     this.playerLoco.group.add(this.cabRig.group);
     this.scene.add(this.playerLoco.group);
 
-    const coachCount = Math.min(6, this.locoSpec.coachCount);
+    const templates = [createLhbCoachMesh('AC'), createLhbCoachMesh('SLEEPER')];
+    const distant = quality === 'HIGH' ? templates :
+      [createLhbCoachMesh('AC', false), createLhbCoachMesh('SLEEPER', false)];
+    const coachCount = this.locoSpec.coachCount;
     for (let i = 0; i < coachCount; i++) {
-      const coach = createLhbCoachMesh(i % 2 === 0 ? 'AC' : 'SLEEPER');
+      const coach = (i > 4 ? distant : templates)[i % 2]!.clone();
       this.scene.add(coach);
       this.playerCoaches.push(coach);
     }
@@ -327,10 +280,11 @@ export class RailwaySimulator3D {
         SIMULATION_LOCOMOTIVES.find((l) => l.classCode === ai.locoClass) ??
         SIMULATION_LOCOMOTIVES[0]!;
       const aiLoco = createLocomotiveMesh(aiSpec);
+      aiLoco.headlightBeam.visible = false;
       this.scene.add(aiLoco.group);
       const coaches: THREE.Group[] = [];
-      for (let c = 0; c < 4; c++) {
-        const cm = createLhbCoachMesh(c % 2 === 0 ? 'AC' : 'SLEEPER');
+      for (let c = 0; c < Math.round((ai.trainLengthMeters - 21) / 24); c++) {
+        const cm = (quality === 'LOW' && c > 3 ? distant : templates)[c % 2]!.clone();
         this.scene.add(cm);
         coaches.push(cm);
       }
@@ -354,14 +308,12 @@ export class RailwaySimulator3D {
 
   private rebuildTrackWindow(centerMeters: number): void {
     this.lastTrackWindowCenter = centerMeters;
-    while (this.trackWindowGroup.children.length > 0) {
-      const child = this.trackWindowGroup.children.pop()!;
-      this.trackWindowGroup.remove(child);
-    }
+    this.releaseMeshes(this.trackWindowGroup, true);
+    this.trackWindowGroup.clear();
     this.signalMeshes.clear();
 
-    const halfWin = this.quality === 'LOW' ? 1100 : this.quality === 'HIGH' ? 2200 : 1650;
-    const startM = Math.max(0, centerMeters - halfWin);
+    const halfWin = this.quality === 'LOW' ? 640 : this.quality === 'HIGH' ? 1800 : 1050;
+    const startM = Math.max(0, Math.floor((centerMeters - halfWin) / 54) * 54);
     const endM = Math.min(this.route.totalLengthMeters, centerMeters + halfWin);
 
     const oheMastMat = new THREE.MeshStandardMaterial({
@@ -370,12 +322,15 @@ export class RailwaySimulator3D {
       metalness: 0.78,
     });
     const wireMat = new THREE.MeshBasicMaterial({ color: '#1e293b' });
-    const leafDarkMat = new THREE.MeshStandardMaterial({ color: '#166534', roughness: 0.9 });
-    const leafLightMat = new THREE.MeshStandardMaterial({ color: '#3f6212', roughness: 0.88 });
-    const trunkMat = new THREE.MeshStandardMaterial({ color: '#78350f', roughness: 0.92 });
+    const foliage = new THREE.TextureLoader().load('/textures/canopy.webp');
+    foliage.colorSpace = THREE.SRGBColorSpace;
+    const leaf = new THREE.MeshStandardMaterial({
+      map: foliage, alphaTest: 0.46, side: THREE.DoubleSide, roughness: 1,
+    });
     const rockMat = new THREE.MeshStandardMaterial({ color: '#78716c', roughness: 0.95 });
 
-    const stepM = 12;
+    this.trackWindowGroup.add(landscape(this.route, startM, endM, this.quality === 'LOW'));
+    const stepM = this.quality === 'LOW' ? 6 : 4;
     const segCount = Math.max(1, Math.floor((endM - startM) / stepM));
 
     // Render Main UP (0m) & Parallel DN (+4.8m) Broad-Gauge Tracks with PBR Ballast, Concrete Sleepers, and Steel Rails
@@ -480,21 +435,8 @@ export class RailwaySimulator3D {
       oheMastMat,
       mastCount
     );
-    const trunkInst = new THREE.InstancedMesh(
-      new THREE.CylinderGeometry(0.28, 0.44, 3.8, 7),
-      trunkMat,
-      mastCount * 4
-    );
-    const crown1Inst = new THREE.InstancedMesh(
-      new THREE.DodecahedronGeometry(2.8, 1),
-      leafDarkMat,
-      mastCount * 4
-    );
-    const crown2Inst = new THREE.InstancedMesh(
-      new THREE.DodecahedronGeometry(2.1, 1),
-      leafLightMat,
-      mastCount * 4
-    );
+    const trees = new THREE.InstancedMesh(new THREE.PlaneGeometry(10, 10), leaf, mastCount * 12);
+    trees.castShadow = true;
     const rockInst = new THREE.InstancedMesh(
       new THREE.DodecahedronGeometry(1.4, 0),
       rockMat,
@@ -504,6 +446,7 @@ export class RailwaySimulator3D {
     const dummy = new THREE.Object3D();
     for (let i = 0; i < mastCount; i++) {
       const s = startM + i * mastStep;
+      dummy.scale.setScalar(1);
       const sample = sampleRouteAtDistance(this.route, s, -2.5);
       dummy.position.set(sample.position.x, sample.position.y + 3.4, sample.position.z);
       dummy.lookAt(
@@ -526,27 +469,16 @@ export class RailwaySimulator3D {
       for (let t = 0; t < 4; t++) {
         const idx = i * 4 + t;
         const side = t % 2 === 0 ? -1 : 1;
-        const latOff = side * (16 + ((i * 13 + t * 19) % 45));
+        const latOff = side * (12 + (((s / 54) * 13 + t * 19) % 19));
         const ts = sampleRouteAtDistance(this.route, s + t * 12, latOff);
-        const scale = 0.8 + ((i + t) % 4) * 0.25;
-
-        dummy.position.set(ts.position.x, ts.position.y + 1.6 * scale, ts.position.z);
-        dummy.rotation.set(0, (i + t) * 1.1, 0);
+        const scale = 0.68 + ((s / 54 + t) % 5) * 0.17;
+        dummy.position.set(ts.position.x, ts.position.y + 5 * scale - 0.32, ts.position.z);
         dummy.scale.setScalar(scale);
-        dummy.updateMatrix();
-        trunkInst.setMatrixAt(idx, dummy.matrix);
-
-        dummy.position.set(ts.position.x, ts.position.y + 4.4 * scale, ts.position.z);
-        dummy.updateMatrix();
-        crown1Inst.setMatrixAt(idx, dummy.matrix);
-
-        dummy.position.set(
-          ts.position.x + 1.1 * scale,
-          ts.position.y + 5.1 * scale,
-          ts.position.z - 0.8 * scale
-        );
-        dummy.updateMatrix();
-        crown2Inst.setMatrixAt(idx, dummy.matrix);
+        for (let face = 0; face < 3; face++) {
+          dummy.rotation.set(0, s + t + face * Math.PI / 3, 0);
+          dummy.updateMatrix();
+          trees.setMatrixAt(idx * 3 + face, dummy.matrix);
+        }
       }
 
       // Lineside granite outcrops
@@ -564,9 +496,7 @@ export class RailwaySimulator3D {
     this.trackWindowGroup.add(
       mastInst,
       armInst,
-      trunkInst,
-      crown1Inst,
-      crown2Inst,
+      trees,
       rockInst
     );
 
@@ -581,25 +511,38 @@ export class RailwaySimulator3D {
 
     for (const st of this.route.stations) {
       if (st.distanceMeters < startM - 250 || st.distanceMeters > endM + 250) continue;
-      const sample = sampleRouteAtDistance(this.route, st.distanceMeters, -4.9);
+      if (!st.stationCode) continue;
+      const sample = sampleRouteAtDistance(this.route, st.distanceMeters, -5.6);
 
       const platGroup = new THREE.Group();
       platGroup.position.set(sample.position.x, sample.position.y, sample.position.z);
       platGroup.lookAt(
-        sample.position.x + sample.tangent.x * 10,
-        sample.position.y + sample.tangent.y * 10,
-        sample.position.z + sample.tangent.z * 10
+        sample.position.x - sample.tangent.x * 10,
+        sample.position.y - sample.tangent.y * 10,
+        sample.position.z - sample.tangent.z * 10
       );
 
-      const platform = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.1, 240), this.pbr.concrete);
-      platform.position.set(0, 0.5, 0);
-      platform.receiveShadow = true;
-      platGroup.add(platform);
-
-      // Yellow safety edge strip
-      const safetyStrip = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.12, 240), tactileMat);
-      safetyStrip.position.set(2.68, 0.5, 0);
-      platGroup.add(safetyStrip);
+      const platform = new THREE.Group();
+      const slab = fittings(platform);
+      for (let offset = -114; offset < 120; offset += 12) {
+        const distance = st.distanceMeters + offset;
+        if (distance < 0 || distance > this.route.totalLengthMeters) continue;
+        const tile = slab(this.pbr.concrete, 0, 0, 0, 5.6, 1.1, 12.15);
+        placeObjectOnTrack(tile, this.route, distance, -5.6);
+        tile.position.y = 0.5;
+        const stripe = slab(tactileMat, 0, 0, 0, 0.22, 0.025, 12.15);
+        placeObjectOnTrack(stripe, this.route, distance, -3.14);
+        stripe.position.y = 1.07;
+      }
+      batchParts(platform);
+      this.trackWindowGroup.add(platform);
+      const furnish = fittings(platGroup);
+      for (let z = -25; z < 30; z += 10) {
+        furnish(canopyMat, 0.7, 1.58, z, 0.56, 0.11, 2.3);
+        furnish(canopyMat, 0.42, 1.82, z, 0.09, 0.54, 2.3);
+        for (const leg of [-0.9, 0.9]) furnish(oheMastMat, 0.7, 1.31, z + leg, 0.3, 0.55, 0.15);
+        furnish(buildingMat, 1, 4.42, z, 0.16, 0.12, 2.8);
+      }
 
       // Platform canopy + steel support pillars
       const canopy = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.22, 68), canopyMat);
@@ -627,6 +570,7 @@ export class RailwaySimulator3D {
       board.position.set(1.6, 2.9, 14);
       platGroup.add(board);
 
+      batchParts(platGroup);
       this.trackWindowGroup.add(platGroup);
     }
 
@@ -638,9 +582,9 @@ export class RailwaySimulator3D {
       const sigGroup = new THREE.Group();
       sigGroup.position.set(sample.position.x, sample.position.y, sample.position.z);
       sigGroup.lookAt(
-        sample.position.x + sample.tangent.x * 10,
-        sample.position.y + sample.tangent.y * 10,
-        sample.position.z + sample.tangent.z * 10
+        sample.position.x - sample.tangent.x * 10,
+        sample.position.y - sample.tangent.y * 10,
+        sample.position.z - sample.tangent.z * 10
       );
 
       const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 5.0, 10), oheMastMat);
@@ -663,6 +607,7 @@ export class RailwaySimulator3D {
 
   // Public control API
   setThrottle(notch: number): void {
+    if (this.controls.emergencyBrake || this.controls.serviceBrake > 0) return;
     this.controls.throttleNotch = Math.max(0, Math.min(8, Math.round(notch)));
   }
 
@@ -671,7 +616,7 @@ export class RailwaySimulator3D {
   }
 
   setServiceBrake(ratio: number): void {
-    this.controls.serviceBrake = Math.max(0, Math.min(1, ratio));
+    this.controls.serviceBrake = ratio < 0.001 ? 0 : Math.min(1, ratio);
     if (this.controls.serviceBrake > 0.05) {
       this.controls.throttleNotch = 0;
     }
@@ -725,12 +670,26 @@ export class RailwaySimulator3D {
     if (this.disposed) return;
     this.animFrameId = requestAnimationFrame(this.loop);
 
-    const frameDt = Math.min(0.1, (nowMs - this.lastTimeMs) / 1000);
+    const frameDt = Math.min(0.5, (nowMs - this.lastTimeMs) / 1000);
     this.lastTimeMs = nowMs;
     this.accumulatorSec += frameDt;
 
     while (this.accumulatorSec >= PHYSICS_FIXED_DT_SECONDS) {
       const sample = sampleRouteAtDistance(this.route, this.physicsState.distanceMeters, 0);
+      const speed = this.physicsState.velocityMs;
+      const minimum = this.locoSpec.coachCount * 24 + 12;
+      let limit = this.route.totalLengthMeters - 11;
+      for (const ai of this.traffic.aiTrains) {
+        if (ai.trackOffsetMeters === 0 && ai.distanceMeters > this.physicsState.distanceMeters) {
+          limit = Math.min(limit, ai.distanceMeters - ai.trainLengthMeters - 45);
+        }
+      }
+      const clearance = speed >= 0 ? limit - this.physicsState.distanceMeters :
+        this.physicsState.distanceMeters - minimum;
+      if (Math.abs(speed) > 0.05 && clearance <= speed * speed / (2 * this.locoSpec.emergencyBrakeDecelMs2) + 2) {
+        this.controls.emergencyBrake = true;
+        this.controls.throttleNotch = 0;
+      }
       this.physicsState = stepTrainPhysics(
         this.physicsState,
         this.controls,
@@ -738,25 +697,36 @@ export class RailwaySimulator3D {
         sample.grade,
         PHYSICS_FIXED_DT_SECONDS
       );
+      if (this.physicsState.distanceMeters < minimum || this.physicsState.distanceMeters > limit) {
+        this.physicsState.distanceMeters = THREE.MathUtils.clamp(this.physicsState.distanceMeters, minimum, limit);
+        this.physicsState.velocityMs = 0;
+      }
       this.traffic.step(PHYSICS_FIXED_DT_SECONDS, this.physicsState.distanceMeters, 0);
       this.accumulatorSec -= PHYSICS_FIXED_DT_SECONDS;
     }
 
-    if (Math.abs(this.physicsState.distanceMeters - this.lastTrackWindowCenter) > 450) {
+    if (Math.abs(this.physicsState.distanceMeters - this.lastTrackWindowCenter) > 190) {
       this.rebuildTrackWindow(this.physicsState.distanceMeters);
     }
 
     // Place player train & coaches along real track spline
     placeObjectOnTrack(this.playerLoco.group, this.route, this.physicsState.distanceMeters, 0);
     for (let i = 0; i < this.playerCoaches.length; i++) {
+      const coach = this.playerCoaches[i]!;
+      coach.visible = this.cameraMode !== 'CAB';
+      if (!coach.visible) continue;
       const coachDist = Math.max(0, this.physicsState.distanceMeters - (22.5 + i * 24.0));
-      placeObjectOnTrack(this.playerCoaches[i]!, this.route, coachDist, 0);
+      placeObjectOnTrack(coach, this.route, coachDist, 0);
     }
 
     // Place AI trains
     for (const ai of this.traffic.aiTrains) {
       const meshSet = this.aiMeshes.get(ai.id);
       if (!meshSet) continue;
+      const visible = Math.abs(ai.distanceMeters - this.physicsState.distanceMeters) < (this.quality === 'LOW' ? 850 : 1400);
+      meshSet.loco.visible = visible;
+      meshSet.coaches.forEach(coach => { coach.visible = visible; });
+      if (!visible) continue;
       placeObjectOnTrack(
         meshSet.loco,
         this.route,
@@ -787,6 +757,11 @@ export class RailwaySimulator3D {
 
     const pSample = sampleRouteAtDistance(this.route, this.physicsState.distanceMeters, 0);
     this.groundPlane.position.set(pSample.position.x, 0, pSample.position.z);
+    // Keep the ground texture stationary while the terrain patch follows the train.
+    const surface = this.pbr.terrain;
+    for (const texture of [surface.map, surface.normalMap, surface.roughnessMap]) {
+      texture?.offset.set(pSample.position.x / 65, -pSample.position.z / 65);
+    }
     this.sunLight.position.set(pSample.position.x + 120, 180, pSample.position.z + 90);
     this.sunLight.target.position.copy(this.playerLoco.group.position);
 
@@ -801,6 +776,8 @@ export class RailwaySimulator3D {
 
     if (isCab) {
       this.cabRig.updateInstruments({
+        reverser: this.controls.reverser,
+        emergency: this.controls.emergencyBrake,
         speedKmh: Math.abs(this.physicsState.velocityMs) * 3.6,
         throttleNotch: this.controls.throttleNotch,
         serviceBrake: this.controls.serviceBrake,
@@ -810,9 +787,9 @@ export class RailwaySimulator3D {
       });
 
       this.playerLoco.group.updateMatrixWorld(true);
-      const eyeWorld = new THREE.Vector3(-0.56, 2.96, -8.35);
+      const eyeWorld = new THREE.Vector3(-0.56, 3.07, -7.93);
       this.playerLoco.group.localToWorld(eyeWorld);
-      const targetWorld = new THREE.Vector3(-0.35, 2.45, -85);
+      const targetWorld = new THREE.Vector3(-0.35, -13, -85);
       this.playerLoco.group.localToWorld(targetWorld);
       this.camera.position.copy(eyeWorld);
       this.camera.lookAt(targetWorld);
@@ -831,23 +808,25 @@ export class RailwaySimulator3D {
     } else {
       const sidePos = sampleRouteAtDistance(
         this.route,
-        this.physicsState.distanceMeters + 42,
-        -12
+        this.physicsState.distanceMeters + 18,
+        -6.8
       );
       this.camera.position.set(sidePos.position.x, sidePos.position.y + 3.0, sidePos.position.z);
-      this.camera.lookAt(pSample.position.x, pSample.position.y + 2.2, pSample.position.z);
+      this.camera.lookAt(pSample.position.x + pSample.tangent.x * 5, 2.65, pSample.position.z + pSample.tangent.z * 5);
     }
 
-    this.audio.updateMotion(this.physicsState.velocityMs, this.controls.throttleNotch);
+
     this.renderer.render(this.scene, this.camera);
 
     const nextStation =
-      this.route.stations.find((st) => st.distanceMeters > this.physicsState.distanceMeters + 30) ??
-      this.route.stations[this.route.stations.length - 1];
+      this.route.stations.find((st) => st.stationCode && st.distanceMeters >= this.physicsState.distanceMeters + 110);
     const atStation =
       this.route.stations.find(
         (st) => Math.abs(st.distanceMeters - this.physicsState.distanceMeters) < 110
       )?.stationName ?? null;
+
+    this.audio.updateMotion(this.physicsState.velocityMs, this.controls.throttleNotch,
+      this.physicsState.distanceMeters, this.physicsState.brakePipePressureBar, isCab, !!atStation);
 
     const myBlock = this.traffic.blockIndexAt(this.physicsState.distanceMeters);
     const nearestSig = this.traffic.signals[myBlock]?.aspect ?? 'GREEN';
@@ -860,7 +839,7 @@ export class RailwaySimulator3D {
 
     this.onTelemetry({
       speedKmh: Math.abs(this.physicsState.velocityMs) * 3.6,
-      maxSpeedKmh: 110,
+      maxSpeedKmh: this.locoSpec.maxSpeedKmh,
       throttleNotch: this.controls.throttleNotch,
       reverser: this.controls.reverser,
       serviceBrake: this.controls.serviceBrake,
@@ -886,6 +865,24 @@ export class RailwaySimulator3D {
     });
   };
 
+  private releaseMeshes(root: THREE.Object3D, keepPbr = false) {
+    const shared = new Set<THREE.Material>(Object.values(this.pbr));
+    const materials = new Set<THREE.Material>();
+    root.traverse(node => {
+      if (node instanceof THREE.InstancedMesh) node.dispose();
+      if (!(node instanceof THREE.Mesh)) return;
+      node.geometry.dispose();
+      materials.add(node.material);
+    });
+    for (const material of materials) {
+      if (keepPbr && shared.has(material)) continue;
+      for (const value of Object.values(material)) {
+        if (value instanceof THREE.Texture) value.dispose();
+      }
+      material.dispose();
+    }
+  }
+
   dispose(): void {
     this.disposed = true;
     cancelAnimationFrame(this.animFrameId);
@@ -895,6 +892,8 @@ export class RailwaySimulator3D {
       this.pmremRT.dispose();
       this.pmremRT = null;
     }
+    this.releaseMeshes(this.scene);
+    if (this.scene.background instanceof THREE.Texture) this.scene.background.dispose();
     this.renderer.dispose();
     if (this.renderer.domElement.parentNode === this.container) {
       this.container.removeChild(this.renderer.domElement);

@@ -22,6 +22,8 @@ export interface SimulatedTrainService {
   defaultLocoClass: 'WAP-7' | 'WAP-4' | 'WDP-4D';
   direction: 1 | -1; // 1 = SBC -> UBL, -1 = UBL -> SBC
   operatingDaysLabel: string;
+  departureMinutes?: number;
+  arrivalMinutes?: number;
   summaryStops: string[];
   dataOrigin: DataOrigin;
   verificationStatus: VerificationStatus;
@@ -113,6 +115,7 @@ export interface AITrainUnit {
   trackOffsetMeters: number; // 0 = main track, +4.8 = parallel passing track
   targetCruiseMs: number;
   dwellRemainingSec: number;
+  dispatchAfterSec?: number;
   lastStationIndexStopped: number;
   trainLengthMeters: number;
 }
@@ -138,6 +141,7 @@ export class SimulatedTrafficEngine {
   readonly stations: readonly TrafficStationStop[];
   aiTrains: AITrainUnit[];
   signals: SignalPost[];
+  private elapsedSec = 0;
 
   constructor(
     routeLengthMeters: number,
@@ -168,21 +172,22 @@ export class SimulatedTrafficEngine {
   }
 
   spawnDefaultCorridorTraffic(playerStartMeters: number): void {
+    this.elapsedSec = 0;
     const safeDist = (d: number) => Math.max(500, Math.min(this.routeLengthMeters - 500, d));
-    this.aiTrains = [
+    this.aiTrains = ([
       // Opposing train on parallel track (+4.8m) approaching player so player experiences a live pass!
       {
         id: 'AI-OPP-1',
         label: 'SIM-EXP-02 (Opposing)',
         locoClass: 'WAP-4',
-        distanceMeters: safeDist(playerStartMeters + 2600),
-        velocityMs: -20,
+        distanceMeters: safeDist(playerStartMeters + 315),
+        velocityMs: -16,
         direction: -1,
         trackOffsetMeters: 4.8,
         targetCruiseMs: 24,
         dwellRemainingSec: 0,
         lastStationIndexStopped: -1,
-        trainLengthMeters: 260,
+        trainLengthMeters: 261,
       },
       // Same-direction lead train ahead on main track (0m) respecting block signals
       {
@@ -196,7 +201,7 @@ export class SimulatedTrafficEngine {
         targetCruiseMs: 22,
         dwellRemainingSec: 0,
         lastStationIndexStopped: -1,
-        trainLengthMeters: 240,
+        trainLengthMeters: 237,
       },
       // Second opposing express further up the corridor
       {
@@ -204,15 +209,20 @@ export class SimulatedTrafficEngine {
         label: 'SIM-CORR-04 (Opposing)',
         locoClass: 'WAP-7',
         distanceMeters: safeDist(playerStartMeters + 12000),
-        velocityMs: -25,
+        velocityMs: 0,
+        dispatchAfterSec: 90,
         direction: -1,
         trackOffsetMeters: 4.8,
         targetCruiseMs: 26,
         dwellRemainingSec: 0,
         lastStationIndexStopped: -1,
-        trainLengthMeters: 280,
+        trainLengthMeters: 285,
       },
-    ];
+    ] as AITrainUnit[]).filter((train, index, trains) =>
+      train.distanceMeters > playerStartMeters + 300 &&
+      !trains.slice(0, index).some(other => other.trackOffsetMeters === train.trackOffsetMeters &&
+        Math.abs(other.distanceMeters - train.distanceMeters) < 500)
+    );
   }
 
   blockIndexAt(distanceMeters: number): number {
@@ -236,7 +246,9 @@ export class SimulatedTrafficEngine {
     }
     for (const ai of this.aiTrains) {
       if (Math.abs(ai.trackOffsetMeters - targetTrackOffsetMeters) < 1.5) {
-        occupied.add(this.blockIndexAt(ai.distanceMeters));
+        const head = this.blockIndexAt(ai.distanceMeters);
+        const tail = this.blockIndexAt(ai.distanceMeters - ai.direction * ai.trainLengthMeters);
+        for (let block = Math.min(head, tail); block <= Math.max(head, tail); block++) occupied.add(block);
       }
     }
     return occupied;
@@ -264,7 +276,7 @@ export class SimulatedTrafficEngine {
   ): AITrainUnit | null {
     for (const ai of this.aiTrains) {
       if (Math.abs(ai.trackOffsetMeters - playerTrackOffsetMeters) < 1.5) {
-        if (Math.abs(ai.distanceMeters - playerDistanceMeters) < minClearanceMeters) {
+        if (Math.abs(ai.distanceMeters - playerDistanceMeters) < minClearanceMeters + ai.trainLengthMeters) {
           return ai;
         }
       }
@@ -277,6 +289,7 @@ export class SimulatedTrafficEngine {
     playerDistanceMeters: number,
     playerTrackOffsetMeters = 0
   ): void {
+    this.elapsedSec += dtSeconds;
     const occupiedMain = this.getOccupiedBlocks(playerDistanceMeters, playerTrackOffsetMeters, 0);
     const occupiedParallel = this.getOccupiedBlocks(
       playerDistanceMeters,
@@ -290,6 +303,7 @@ export class SimulatedTrafficEngine {
     }
 
     for (const ai of this.aiTrains) {
+      if (this.elapsedSec < (ai.dispatchAfterSec ?? 0)) continue;
       if (ai.dwellRemainingSec > 0) {
         ai.dwellRemainingSec = Math.max(0, ai.dwellRemainingSec - dtSeconds);
         ai.velocityMs = 0;
@@ -318,47 +332,70 @@ export class SimulatedTrafficEngine {
         }
       }
 
-      // Check upcoming station stop
-      let approachingStationIdx = -1;
-      for (let idx = 0; idx < this.stations.length; idx++) {
-        if (idx === ai.lastStationIndexStopped) continue;
-        const st = this.stations[idx]!;
-        const signedDelta = (st.distanceMeters - ai.distanceMeters) * ai.direction;
-        if (signedDelta > 0 && signedDelta < 350) {
-          approachingStationIdx = idx;
-          break;
+      // Brake to a stopping curve, including intermediate calls and terminal limits.
+      let remaining = ai.direction === 1 ? this.routeLengthMeters - 12 - ai.distanceMeters : ai.distanceMeters - 12;
+      let stop = -1;
+      for (const [index, station] of this.stations.entries()) {
+        if (ai.lastStationIndexStopped === index) continue;
+        const gap = (station.distanceMeters - ai.distanceMeters) * ai.direction;
+        if (gap >= 0 && gap < remaining) {
+          remaining = gap;
+          stop = index;
         }
       }
-
-      let targetSpeed = ai.targetCruiseMs;
-      if (blockedAhead) {
-        targetSpeed = 0;
-      } else if (approachingStationIdx >= 0) {
-        const st = this.stations[approachingStationIdx]!;
-        const distToSt = Math.abs(st.distanceMeters - ai.distanceMeters);
-        targetSpeed = Math.max(0, Math.min(ai.targetCruiseMs, distToSt * 0.12));
-        if (distToSt < 12) {
-          ai.velocityMs = 0;
+      if (remaining < 1 && Math.abs(ai.velocityMs) < 1) {
+        ai.velocityMs = 0;
+        if (stop !== -1) {
+          ai.lastStationIndexStopped = stop;
           ai.dwellRemainingSec = 12;
-          ai.lastStationIndexStopped = approachingStationIdx;
-          continue;
         }
+        continue;
       }
-
+      for (const other of this.aiTrains) {
+        if (other.trackOffsetMeters !== ai.trackOffsetMeters || other === ai) continue;
+        const gap = (other.distanceMeters - ai.distanceMeters) * ai.direction;
+        if (gap > 0) remaining = Math.min(remaining, gap - other.trainLengthMeters - 80);
+      }
+      const targetSpeed = blockedAhead ? 0 :
+        Math.min(ai.targetCruiseMs, Math.sqrt(1.2 * Math.max(0, remaining - 0.7)));
       const desiredVel = targetSpeed * ai.direction;
-      const accelRate = targetSpeed === 0 ? 0.9 : 0.45;
+      const accelRate = targetSpeed < Math.abs(ai.velocityMs) ? 0.9 : 0.45;
       const dv = desiredVel - ai.velocityMs;
       ai.velocityMs += Math.sign(dv) * Math.min(Math.abs(dv), accelRate * dtSeconds);
       ai.distanceMeters += ai.velocityMs * dtSeconds;
 
-      // Wrap around corridor ends so traffic stays continuous during long sessions
-      if (ai.distanceMeters >= this.routeLengthMeters - 200 && ai.direction === 1) {
-        ai.distanceMeters = 500;
-        ai.lastStationIndexStopped = -1;
-      } else if (ai.distanceMeters <= 200 && ai.direction === -1) {
-        ai.distanceMeters = this.routeLengthMeters - 500;
-        ai.lastStationIndexStopped = -1;
-      }
     }
   }
+}
+
+// Indian Railways Trains at a Glance 2023–24, Jan Shatabdi table.
+// Only endpoints and frequency are published in this summary.
+export const ARCHIVED_SERVICES: SimulatedTrainService[] = [1, -1].map(direction => {
+  const outbound = direction === 1;
+  const serviceCode = outbound ? '12079' : '12080';
+  return {
+    ...SIMULATED_CORRIDOR_SERVICES[outbound ? 0 : 1]!,
+    id: 'TAG_2023_' + serviceCode,
+    serviceCode,
+    serviceName: 'Jan Shatabdi Express',
+    operatingDaysLabel: 'Daily · 2023–24 archive',
+    summaryStops: outbound ? ['SBC', 'UBL'] : ['UBL', 'SBC'],
+    defaultLocoClass: 'WAP-7',
+    dataOrigin: 'VERIFIED_REAL_WORLD',
+    verificationStatus: 'VERIFIED_OFFICIAL',
+    departureMinutes: outbound ? 360 : 820,
+    arrivalMinutes: outbound ? 780 : 1275,
+    disclaimer: 'Indian Railways TAG 2023–24 · endpoints only. Intermediate timings and formation missing.',
+  };
+});
+
+export function timetableLabel(service: SimulatedTrainService): string {
+  const { departureMinutes, arrivalMinutes } = service;
+  if (departureMinutes === undefined || arrivalMinutes === undefined) return 'Simulated · free departure';
+  const clock = (minutes: number) => {
+    const day = Math.floor(minutes / 1440);
+    return String(Math.floor(minutes / 60) % 24).padStart(2, '0') + ':' +
+      String(minutes % 60).padStart(2, '0') + (day ? ' +' + day + 'd' : '');
+  };
+  return clock(departureMinutes) + ' → ' + clock(arrivalMinutes) + ' IST';
 }

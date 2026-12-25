@@ -6,6 +6,8 @@ export {
 } from './projection.ts';
 export {
   buildConnectedRouteFromWaypoints,
+  attachBengaluruPassingLine,
+  journeyRoute,
   sampleRouteAtDistance,
   type CorridorRoute,
   type RouteStationStop,

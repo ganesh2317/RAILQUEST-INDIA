@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import path from 'node:path';
 
 const ARTIFACT_DIR =
-  'C:/Users/GANESH/.gemini/antigravity/brain/2f02bf28-0eb5-4d3b-be17-972083251ed0';
+  process.env.ARTIFACT_DIR ?? 'test-results/screenshots';
 
 test('Full E2E: Menu -> Railway Map -> Train Selection -> Journey Preview -> 3D Driving Simulator', async ({
   page,
@@ -26,6 +26,12 @@ test('Full E2E: Menu -> Railway Map -> Train Selection -> Journey Preview -> 3D 
   await expect(page.locator('.menu-card')).toContainText('connected route');
   await page.screenshot({ path: path.join(ARTIFACT_DIR, 'screen-01-menu.png') });
 
+  if (process.env.LOW_GRAPHICS) {
+    await page.click('#menu-settings');
+    await page.click('[data-qual=LOW]');
+    await page.click('#btn-set-back');
+  }
+
   // 2. Explore Railway Map
   await page.click('#menu-map');
   const mapCanvas = page.locator('#map canvas');
@@ -48,9 +54,10 @@ test('Full E2E: Menu -> Railway Map -> Train Selection -> Journey Preview -> 3D 
   await expect(page.locator('#station-detail')).toContainText('VERIFIED_OPEN_DATA');
   await page.screenshot({ path: path.join(ARTIFACT_DIR, 'screen-03-map-station.png') });
 
-  // Honest Phase 3 pending notice on Train Search tab
+  // Search an archived service by number
   await page.click('#tab-trains');
-  await expect(page.locator('#train-pending-notice')).toContainText('Phase 3 Pending');
+  await page.fill('#train-search-input', '12079');
+  await expect(page.locator('#train-matches')).toContainText('06:00');
 
   // 3. Train Services
   await page.click('#btn-map-drive');
@@ -58,6 +65,7 @@ test('Full E2E: Menu -> Railway Map -> Train Selection -> Journey Preview -> 3D 
   await page.screenshot({ path: path.join(ARTIFACT_DIR, 'screen-04-train-services.png') });
 
   // 4. Journey Preview & Start Driving
+  await page.click('[data-svc-id=TAG_2023_12079]');
   await page.click('#btn-to-preview');
   await expect(page.locator('#btn-start-driving')).toBeEnabled();
   await page.click('#btn-start-driving');
@@ -96,10 +104,22 @@ test('Full E2E: Menu -> Railway Map -> Train Selection -> Journey Preview -> 3D 
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(ARTIFACT_DIR, 'overhaul-cab.png') });
 
+  const fps = await page.evaluate(async () => {
+    const start = performance.now();
+    let frames = 0;
+    do {
+      await new Promise(requestAnimationFrame);
+      frames++;
+    } while (performance.now() - start < 5000);
+    return frames * 1000 / (performance.now() - start);
+  });
+  console.log('Cab browser animation frames/sec', fps);
   // Test Service Brake
   await page.click('#ctrl-brk-up');
   await page.click('#ctrl-brk-up');
 
+  await expect(page.locator('#ctrl-brk-up')).toContainText('50%');
+  await expect(page.locator('#hud-speed')).toHaveText('0.0', {timeout: 90000});
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });

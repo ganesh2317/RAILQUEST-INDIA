@@ -1,3 +1,4 @@
+import { batchParts, fittings, runningGear } from './details.ts';
 import * as THREE from 'three';
 import type { LocomotiveSimSpec } from '@railquest/train-physics';
 
@@ -56,6 +57,13 @@ function makeLocoSideTexture(spec: LocomotiveSimSpec): THREE.CanvasTexture {
   ctx.fillText('SWR · SIM', 150, 134);
   ctx.fillText('SWR · SIM', 874, 134);
 
+  const grime = ctx.createLinearGradient(0, 0, 0, 256);
+  grime.addColorStop(0, 'rgba(54,37,21,0.25)');
+  grime.addColorStop(0.24, 'transparent');
+  grime.addColorStop(0.65, 'transparent');
+  grime.addColorStop(1, 'rgba(59,41,24,0.49)');
+  ctx.fillStyle = grime;
+  ctx.fillRect(0, 0, 1024, 256);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
@@ -73,7 +81,7 @@ function makeLhbCoachSideTexture(variant: 'AC' | 'SLEEPER'): THREE.CanvasTexture
 
   // LHB silver/grey window band
   ctx.fillStyle = '#e2e8f0';
-  ctx.fillRect(0, 62, 1024, 96);
+  ctx.fillRect(0, 173, 1024, 83);
 
   // Top & bottom accent pinstripes
   ctx.fillStyle = '#cbd5e1';
@@ -100,10 +108,18 @@ function makeLhbCoachSideTexture(variant: 'AC' | 'SLEEPER'): THREE.CanvasTexture
   }
 
   ctx.fillStyle = '#f8fafc';
-  ctx.font = 'bold 20px sans-serif';
+  ctx.fillStyle = '#253443';
+  ctx.font = 'bold 16px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(variant === 'AC' ? 'LHB 3-TIER AC · INDIAN RAILWAYS' : 'LHB SLEEPER · INDIAN RAILWAYS', 512, 202);
 
+  const grime = ctx.createLinearGradient(0, 0, 0, 256);
+  grime.addColorStop(0, 'rgba(54,37,21,0.25)');
+  grime.addColorStop(0.24, 'transparent');
+  grime.addColorStop(0.65, 'transparent');
+  grime.addColorStop(1, 'rgba(59,41,24,0.49)');
+  ctx.fillStyle = grime;
+  ctx.fillRect(0, 0, 1024, 256);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
@@ -152,11 +168,11 @@ export function createLocomotiveMesh(spec: LocomotiveSimSpec): {
     metalness: 0.9,
   });
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: '#0f172a',
+    color: '#254152',
     roughness: 0.08,
     metalness: 0.1,
-    transmission: 0.35,
-    transparent: true,
+    envMapIntensity: 1.4,
+    transparent: false,
     opacity: 0.88,
   });
 
@@ -207,13 +223,31 @@ export function createLocomotiveMesh(spec: LocomotiveSimSpec): {
   transformerTank.position.set(0, 0.62, 0);
   exteriorGroup.add(transformerTank);
 
+  const tail = new THREE.MeshBasicMaterial({ color: '#ff3420' });
   // Windscreens, sun visors, wipers, buffers, couplers, cowcatcher on both ends
   for (const dir of [-1, 1]) {
+    const box = fittings(exteriorGroup);
+    box(accentMat, 0, 2.02, dir * 9.86, 3.1, 0.36, 0.04);
+    box(darkSteelMat, 0, 1.45, dir * 9.87, 1.1, 0.31, 0.05);
+    for (let slat = -10; slat <= 10; slat++) {
+      box(chromeMat, slat * 0.13, 0.5, dir * 10.48, 0.032, 0.59, 0.055);
+    }
+    for (const side of [-1, 1]) {
+      box(glassMat, side * 1.61, 2.99, dir * 8.59, 0.045, 0.8, 0.87);
+      box(darkSteelMat, side * 1.22, 1.61, dir * 9.91, 0.44, 0.22, 0.08);
+      box(dir > 0 ? tail : chromeMat, side * 1.22, 1.61, dir * 9.97, 0.29, 0.13, 0.06);
+      box(darkSteelMat, side * 0.42, 0.92, dir * 10.38, 0.07, 0.74, 0.08).rotation.z = side * 0.24;
+    }
     // Angled twin windscreens
     for (const wx of [-0.66, 0.66]) {
       const ws = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.82, 0.06), glassMat);
-      ws.position.set(wx, 2.98, dir * 9.56);
-      ws.rotation.x = dir * -0.28;
+      ws.position.set(wx, 2.98, dir * 9.71);
+      ws.rotation.x = dir * -0.334;
+      box(darkSteelMat, wx, 2.98, dir * 9.67, 1.19, 0.94, 0.064).rotation.x = ws.rotation.x;
+      for (let bar = -4; bar <= 4; bar++) {
+        box(chromeMat, wx + bar * 0.117, 2.98, dir * 9.77, 0.014, 0.89, 0.018).rotation.x = ws.rotation.x;
+      }
+      box(darkSteelMat, wx, 2.75, dir * 9.89, 0.93, 0.034, 0.04).rotation.z = 0.12;
       exteriorGroup.add(ws);
     }
 
@@ -263,12 +297,12 @@ export function createLocomotiveMesh(spec: LocomotiveSimSpec): {
   for (const xOff of [-0.45, 0.45]) {
     const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.12, 16), chromeMat);
     bezel.rotation.x = Math.PI / 2;
-    bezel.position.set(xOff, 2.02, -9.82);
+    bezel.position.set(xOff, 2.02, -9.91);
     exteriorGroup.add(bezel);
 
     const bulb = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.14, 14), bulbMat);
     bulb.rotation.x = Math.PI / 2;
-    bulb.position.set(xOff, 2.02, -9.83);
+    bulb.position.set(xOff, 2.02, -9.94);
     exteriorGroup.add(bulb);
     headlightBulbs.push(bulb);
   }
@@ -336,13 +370,40 @@ export function createLocomotiveMesh(spec: LocomotiveSimSpec): {
     }
   }
 
+  const plate = document.createElement('canvas');
+  plate.width = 384;
+  plate.height = 96;
+  const ink = plate.getContext('2d')!;
+  ink.fillStyle = '#172127';
+  ink.fillRect(0, 0, 384, 96);
+  ink.font = 'bold 58px sans-serif';
+  ink.fillStyle = '#f5f0d8';
+  ink.fillText(spec.classCode, 16, 68);
+  for (const [row, color] of ['#ff8a25', '#ffffff', '#248442'].entries()) {
+    ink.fillStyle = color;
+    ink.fillRect(259, 15 + row * 22, 107, 22);
+  }
+  ink.fillStyle = '#112356';
+  ink.beginPath();
+  ink.arc(313, 48, 10, 0, 2 * Math.PI);
+  ink.fill();
+  const plateTexture = new THREE.CanvasTexture(plate);
+  plateTexture.colorSpace = THREE.SRGBColorSpace;
+  const badge = new THREE.Mesh(new THREE.PlaneGeometry(1.09, 0.28),
+    new THREE.MeshBasicMaterial({map: plateTexture}));
+  badge.rotation.y = Math.PI;
+  badge.position.set(0, 1.45, -9.91);
+  exteriorGroup.add(badge);
+  runningGear(exteriorGroup, chromeMat, darkSteelMat, true);
+  batchParts(exteriorGroup, headlightBulbs);
+  contactShadow(exteriorGroup, 20);
   return { group, headlightBeam, headlightBulbs, exteriorGroup };
 }
 
 /**
  * Builds a detailed PBR Indian Railways LHB passenger coach (~23.5m length).
  */
-export function createLhbCoachMesh(variant: 'AC' | 'SLEEPER' = 'AC'): THREE.Group {
+export function createLhbCoachMesh(variant: 'AC' | 'SLEEPER' = 'AC', detailed = true): THREE.Group {
   const group = new THREE.Group();
   const sideTex = makeLhbCoachSideTexture(variant);
 
@@ -433,5 +494,22 @@ export function createLhbCoachMesh(variant: 'AC' | 'SLEEPER' = 'AC'): THREE.Grou
     }
   }
 
+  if (detailed) runningGear(group, chromeMat, darkSteelMat, false);
+  batchParts(group);
+  contactShadow(group, 23);
   return group;
+}
+
+function contactShadow(group: THREE.Group, length: number) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d')!;
+  ctx.filter = 'blur(8px)';
+  ctx.fillRect(19, 10, 90, 236);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, length + 1),
+    new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(canvas), transparent: true, opacity: 0.62, depthWrite: false}));
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = -0.11;
+  group.add(shadow);
 }

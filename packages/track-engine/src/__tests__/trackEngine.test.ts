@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  attachBengaluruPassingLine,
+  journeyRoute,
   buildConnectedRouteFromWaypoints,
   sampleRouteAtDistance,
 } from '../index.ts';
@@ -41,5 +43,28 @@ describe('@railquest/track-engine', () => {
     expect(Number.isFinite(mid.position.x)).toBe(true);
     expect(Number.isFinite(mid.position.z)).toBe(true);
     expect(Math.hypot(mid.tangent.x, mid.tangent.y, mid.tangent.z)).toBeCloseTo(1, 4);
+  });
+
+  it('runs the outbound and return services on connected track with a separate passing line', () => {
+    const route = buildConnectedRouteFromWaypoints('SBC_UBL_MAIN', 'Bengaluru to Hubballi',
+      tracks.features, stations.features, [[77.568046, 12.9783992], byCode('YPR'), byCode('ASK'), byCode('UBL')]);
+    attachBengaluruPassingLine(route, tracks.features);
+    expect(route.passingLine).toBeDefined();
+    for (let d = 550; d < 1500; d += 2) {
+      const a = sampleRouteAtDistance(route, d).position;
+      const b = sampleRouteAtDistance(route, d, 4.8).position;
+      expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeGreaterThan(3.3);
+    }
+    for (const distance of route.cumulativeDistances) {
+      const a = sampleRouteAtDistance(route, distance - 1).tangent;
+      const b = sampleRouteAtDistance(route, distance + 1).tangent;
+      expect(a.x * b.x + a.z * b.z).toBeGreaterThan(0);
+    }
+    const back = journeyRoute(route, -1, 'SBC');
+    expect(back.stations[0]?.stationCode).toBe('UBL');
+    expect(back.points[0]).toEqual(route.points.at(-1));
+    const short = journeyRoute(route, 1, 'ASK');
+    expect(short.stations.at(-1)?.stationCode).toBe('ASK');
+    expect(short.totalLengthMeters).toBeLessThan(route.totalLengthMeters);
   });
 });

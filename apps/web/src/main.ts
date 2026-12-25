@@ -9,9 +9,11 @@ import {
   type StationFeatureLike,
   type TrackFeatureLike,
 } from '@railquest/railway-core';
-import { buildConnectedRouteFromWaypoints } from '@railquest/track-engine';
+import { journeyRoute, attachBengaluruPassingLine, buildConnectedRouteFromWaypoints } from '@railquest/track-engine';
 import { SIMULATION_LOCOMOTIVES } from '@railquest/train-physics';
 import {
+  ARCHIVED_SERVICES,
+  timetableLabel,
   SIMULATED_CORRIDOR_SERVICES,
   type ServiceCategory,
 } from '@railquest/timetable-engine';
@@ -22,6 +24,18 @@ import {
   type GraphicsQuality,
   type SimulatorTelemetry,
 } from './sim/SimulatorScene.ts';
+
+const services = [...ARCHIVED_SERVICES, ...SIMULATED_CORRIDOR_SERVICES];
+
+function chooseService(id: string) {
+  const service = services.find(candidate => candidate.id === id);
+  if (!service) return;
+  const store = appStore.getState();
+  store.setSelectedService(service);
+  store.setStartDistanceMeters(0);
+  const loco = SIMULATION_LOCOMOTIVES.find(l => l.classCode === service.defaultLocoClass);
+  if (loco) store.setSelectedLoco(loco);
+}
 
 const CORRIDOR_BOUNDS: [[number, number], [number, number]] = [
   [74.95, 12.88],
@@ -65,9 +79,12 @@ async function bootstrapCorridorData() {
       'KSR Bengaluru – SSS Hubballi Main Corridor',
       tracksFC.features,
       stationsFC.features,
-      [byCode('SBC'), byCode('YPR'), byCode('ASK'), byCode('UBL')]
+      [[77.568046, 12.9783992], byCode('YPR'), byCode('ASK'), byCode('UBL')]
     );
 
+    // Nearby metro stations remain searchable on the map but are not railway calls.
+    route.stations = route.stations.filter(st => st.stationCode && !['SRCS', 'SPGD'].includes(st.stationCode));
+    attachBengaluruPassingLine(route, tracksFC.features);
     appStore.getState().setCorridorPayload({
       tracks: tracksFC.features,
       stations: stationsFC.features,
@@ -126,17 +143,12 @@ function renderMenuScreen(root: HTMLElement) {
   const s = appStore.getState();
   const routeKm = s.route ? (s.route.totalLengthMeters / 1000).toFixed(1) : 'Loading...';
   root.innerHTML = `
-    <div class="screen-shell">
+    <div class="screen-shell home">
       <div class="menu-card">
-        <div class="hero-title">RAILQUEST INDIA</div>
-        <div class="hero-sub">Bengaluru – Hubballi Realistic Railway Simulator · South Western Railway Corridor</div>
-
-        <div style="margin-top:16px;font-size:13px;color:#cbd5e1;line-height:1.6;">
-          Explore verified OpenStreetMap &amp; South Western Railway 2026 corridor topology
-          (<strong>${s.corridorLoaded ? `${routeKm} km connected route · ${s.stations.length} stations` : 'loading corridor dataset...'}</strong>),
-          select a simulated train service, and operate Indian Railways rolling stock in a live 3D environment with AI traffic.
-        </div>
-
+        <div class="division">SOUTH WESTERN RAILWAY &nbsp; / &nbsp; KARNATAKA</div>
+        <h1 class="hero-title">RAILQUEST <span>INDIA</span></h1>
+        <div class="hero-sub">Bengaluru &nbsp;—&nbsp; Hubballi</div>
+        <div class="route-summary">${routeKm} km connected route &nbsp; · &nbsp; ${s.stations.length} mapped station records</div>
         ${s.loadError ? `<div class="pending-notice" style="margin-top:12px;">Error: ${escapeHtml(s.loadError)}</div>` : ''}
 
         <div class="menu-grid">
@@ -148,7 +160,7 @@ function renderMenuScreen(root: HTMLElement) {
         </div>
 
         <div style="margin-top:24px;padding-top:14px;border-top:1px solid var(--panel-border);font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <span>Data Accuracy: Real OSM track geometry &amp; SWR 2026 topology; simulated schedules clearly labelled.</span>
+          <span>© OpenStreetMap contributors · Simulated operations</span>
           <span>Graphics: ${s.graphicsQuality}</span>
         </div>
       </div>
@@ -189,17 +201,17 @@ function renderTrainsScreen(root: HTMLElement) {
 
   const filtered =
     s.selectedCategory === 'ALL'
-      ? SIMULATED_CORRIDOR_SERVICES
-      : SIMULATED_CORRIDOR_SERVICES.filter((svc) => svc.category === s.selectedCategory);
+      ? services
+      : services.filter((svc) => svc.category === s.selectedCategory);
 
   root.innerHTML = `
     <div class="screen-shell">
       <div class="menu-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
           <div>
-            <h2 style="font-size:22px;">Train Services (Simulated Schedules)</h2>
+            <h2 style="font-size:22px;">Train Services</h2>
             <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">
-              Real SWR Public Time Table–22 ingestion is pending; these services use verified OSM/SWR corridor routes with clearly labelled simulated schedules.
+              Archive times cover endpoints only. All driving, rolling stock and traffic are simulated.
             </p>
           </div>
           <button class="secondary-btn" id="btn-back-menu" type="button">← Back to Menu</button>
@@ -223,13 +235,14 @@ function renderTrainsScreen(root: HTMLElement) {
             <div class="service-card ${s.selectedService.id === svc.id ? 'selected' : ''}" data-svc-id="${svc.id}">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <strong>${escapeHtml(svc.serviceCode)}</strong>
-                <span class="badge-sim">SIMULATED SCHEDULE</span>
+                <span class="badge-sim">${svc.verificationStatus === "VERIFIED_OFFICIAL" ? "TAG 2023–24" : "SIMULATED"}</span>
               </div>
               <div style="font-size:15px;font-weight:700;">${escapeHtml(svc.serviceName)}</div>
               <div style="font-size:12px;color:var(--text-muted);">
                 ${escapeHtml(svc.originName)} (${escapeHtml(svc.originCode)}) → ${escapeHtml(svc.destinationName)} (${escapeHtml(svc.destinationCode)})
               </div>
-              <div style="font-size:11px;color:#cbd5e1;">Stops: ${escapeHtml(svc.summaryStops.join(' · '))}</div>
+              <div style="font-size:11px;color:#cbd5e1;">${svc.operatingDaysLabel} · ${timetableLabel(svc)}</div>
+              <div style="font-size:12px;">${escapeHtml(svc.summaryStops.join(' · '))}</div>
               <div style="font-size:11px;color:var(--accent-rail);">Default Loco: ${escapeHtml(svc.defaultLocoClass)} (Sim Default)</div>
             </div>`
             )
@@ -254,20 +267,20 @@ function renderTrainsScreen(root: HTMLElement) {
 
   root.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      appStore.getState().setCategory(btn.dataset.cat as ServiceCategory | 'ALL');
+      const category = btn.dataset.cat as ServiceCategory | 'ALL';
+      appStore.getState().setCategory(category);
+      if (category !== 'ALL' && s.selectedService.category !== category) {
+        const first = services.find(service => service.category === category);
+        if (first) chooseService(first.id);
+      }
       renderApp();
     });
   });
 
   root.querySelectorAll<HTMLElement>('[data-svc-id]').forEach((card) => {
     card.addEventListener('click', () => {
-      const svc = SIMULATED_CORRIDOR_SERVICES.find((x) => x.id === card.dataset.svcId);
-      if (svc) {
-        appStore.getState().setSelectedService(svc);
-        const loco = SIMULATION_LOCOMOTIVES.find((l) => l.classCode === svc.defaultLocoClass);
-        if (loco) appStore.getState().setSelectedLoco(loco);
-        renderApp();
-      }
+      chooseService(card.dataset.svcId!);
+      renderApp();
     });
   });
 }
@@ -275,8 +288,10 @@ function renderTrainsScreen(root: HTMLElement) {
 function renderPreviewScreen(root: HTMLElement) {
   const s = appStore.getState();
   const svc = s.selectedService;
-  const routeKm = s.route ? (s.route.totalLengthMeters / 1000).toFixed(1) : '—';
-  const stops = s.route?.stations.slice(0, 18) ?? [];
+  const route = s.route && journeyRoute(s.route, svc.direction, svc.destinationCode);
+  const routeKm = route ? (route.totalLengthMeters / 1000).toFixed(1) : '—';
+  const stops = route?.stations.filter(st => st.stationCode &&
+    st.distanceMeters < route.totalLengthMeters - 500) ?? [];
 
   root.innerHTML = `
     <div class="screen-shell">
@@ -285,7 +300,9 @@ function renderPreviewScreen(root: HTMLElement) {
           <div>
             <h2 style="font-size:22px;">Journey Preview — ${escapeHtml(svc.serviceName)}</h2>
             <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">
-              Route: Verified OSM Bengaluru–Hubballi Corridor (${routeKm} km) · Schedule: <span class="badge-sim">SIMULATION_DEFAULT</span>
+              ${svc.serviceCode} · ${svc.originCode} → ${svc.destinationCode} · ${routeKm} km · ${svc.operatingDaysLabel}
+              <br>${timetableLabel(svc)} · ${svc.summaryStops.join(' → ')}
+              <br>${svc.disclaimer}
             </p>
           </div>
           <div style="display:flex;gap:8px;">
@@ -313,7 +330,7 @@ function renderPreviewScreen(root: HTMLElement) {
 
         <div style="margin-top:18px;">
           <label for="start-station-select" style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">
-            Starting Station along Corridor
+            Start near a station · Free drive from any mapped point below
           </label>
           <select id="start-station-select" class="search-input">
             ${stops
@@ -323,6 +340,7 @@ function renderPreviewScreen(root: HTMLElement) {
               )
               .join('')}
           </select>
+          <p class="journey-note">The origin start positions the full rake on connected track beyond the station. Scenery, block signals and secondary tracks outside the mapped passing section are simulated.</p>
         </div>
 
         <div style="margin-top:22px;display:flex;justify-content:flex-end;gap:12px;">
@@ -427,7 +445,8 @@ function renderAboutScreen(root: HTMLElement) {
           <p><strong>RAILQUEST INDIA</strong> recreates the Bengaluru–Hubballi railway corridor in Karnataka using real OpenStreetMap railway alignments and official South Western Railway 2026 system topology.</p>
           <p><strong>Official Topology Reference:</strong> ${escapeHtml(prov?.sourceVerification.officialTopologySource.documentRef ?? 'SWR 2026 System Map')} (<span class="badge-verified">VERIFIED_OFFICIAL</span>)</p>
           <p><strong>Track &amp; Station Geometry:</strong> OpenStreetMap Overpass API (${escapeHtml(prov?.sourceVerification.geometrySource.license ?? 'ODbL 1.0')}) (<span class="badge-verified">VERIFIED_OPEN_DATA</span>)</p>
-          <p><strong>Rolling Stock &amp; Schedules:</strong> Representative simulation defaults (<span class="badge-sim">SIMULATION_DEFAULT</span>) clearly separated from verified real-world data.</p>
+          <p>12079 / 12080 · <a href="https://rb.indianrailways.gov.in/uploads/directorate/coaching/TAG_2023-24/Janshatabdi_Exp.pdf">Indian Railways TAG 2023–24</a>. Other services, stock and operations use simulation defaults.</p>
+          <p>Menu photo · <a href="https://commons.wikimedia.org/wiki/File:Hool_SF_Express_with_HWH_WAP-7.jpg">Hool SF Express at Suri by ATRIYA MAZUMDAR</a>, resized and cropped under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Sky and materials by Poly Haven (CC0).</p>
         </div>
       </div>
     </div>
@@ -476,11 +495,7 @@ function renderMapScreen(root: HTMLElement) {
             placeholder="Enter train number or name..."
             aria-label="Search train numbers"
           />
-          <div class="pending-notice" id="train-pending-notice" style="margin-top:8px;">
-            <strong>Phase 3 Pending:</strong> Official Indian Railways timetable ingestion
-            (SWR Public Time Table–22 &amp; Trains at a Glance 2026) is not yet ingested.
-            Use <em>Train Services</em> for clearly labelled simulated runs.
-          </div>
+          <div id="train-matches"></div>
         </div>
 
         <div class="actions-row">
@@ -555,6 +570,28 @@ function renderMapScreen(root: HTMLElement) {
     appStore.getState().setScreen('TRAINS');
     renderApp();
   });
+
+  const trainSearch = document.querySelector<HTMLInputElement>('#train-search-input')!;
+  const matches = document.getElementById('train-matches')!;
+  const showServices = () => {
+    matches.replaceChildren();
+    for (const svc of services) {
+      const title = svc.serviceCode + ' · ' + svc.serviceName;
+      if (!title.toLowerCase().includes(trainSearch.value.trim().toLowerCase())) continue;
+      const button = document.createElement('button');
+      button.className = 'result-item';
+      button.textContent = title + ' · ' + timetableLabel(svc);
+      button.onclick = () => {
+        chooseService(svc.id);
+        appStore.getState().setScreen('PREVIEW');
+        renderApp();
+      };
+      matches.append(button);
+    }
+    if (!matches.childElementCount) matches.textContent = 'No matching services';
+  };
+  trainSearch.oninput = showServices;
+  showServices();
 
   const tabStations = document.getElementById('tab-stations')!;
   const tabTrains = document.getElementById('tab-trains')!;
@@ -818,6 +855,7 @@ function renderSimulatorScreen(root: HTMLElement) {
     <div class="sim-root">
       <div class="sim-canvas-host" id="sim-canvas-host"></div>
 
+      <div id="journey-progress"></div>
       <div class="cab-topbar">
         <div class="cab-pill">
           <strong>${escapeHtml(s.selectedService.serviceCode)}</strong>
@@ -825,11 +863,12 @@ function renderSimulatorScreen(root: HTMLElement) {
           <span class="badge-sim">SIMULATED TRAFFIC &amp; SIGNALS</span>
         </div>
         <div class="cab-pill">
-          <span>Next: <strong id="hud-next-st">Loading...</strong> (<span id="hud-next-dist">—</span>)</span>
+          <span><strong id="hud-current-st"></strong>Next: <strong id="hud-next-st">Loading...</strong> (<span id="hud-next-dist">—</span>)</span>
           <span id="hud-signal-wrap" style="display:flex;align-items:center;gap:6px;">
             Signal: <span class="sig-dot" id="hud-sig-dot" style="background:#22c55e;"></span>
             <strong id="hud-sig-text">GREEN</strong>
           </span>
+          <span id="traffic-gap"></span>
           <span>AI Trains: <strong id="hud-ai-count">0</strong></span>
           <button class="cab-btn" id="btn-sim-exit" type="button">Exit</button>
         </div>
@@ -868,6 +907,7 @@ function renderSimulatorScreen(root: HTMLElement) {
           <button class="cab-btn" id="ctrl-horn" type="button">H: Horn</button>
           <button class="cab-btn" id="ctrl-lights" type="button">L: Lights</button>
           <button class="cab-btn" id="ctrl-cam" type="button">C: Cam (CHASE)</button>
+          <button class="cab-btn" id="ctrl-wipers" type="button">V: Wipers</button>
           <button class="cab-btn" id="ctrl-rev" type="button">R: Rev</button>
         </div>
       </div>
@@ -877,22 +917,30 @@ function renderSimulatorScreen(root: HTMLElement) {
   const host = document.getElementById('sim-canvas-host')!;
   const sim = new RailwaySimulator3D(
     host,
-    s.route,
+    journeyRoute(s.route, s.selectedService.direction, s.selectedService.destinationCode),
     s.selectedLoco,
     s.startDistanceMeters,
     s.graphicsQuality,
+    s.audioMuted,
     (t: SimulatorTelemetry) => {
       const spd = document.getElementById('hud-speed');
       if (!spd) return;
+      document.getElementById('hud-max-spd')!.textContent = String(t.maxSpeedKmh);
+      document.getElementById('ctrl-ebrake')!.textContent = t.emergencyBrake ? 'Release emergency' : 'Space: E-Brake';
+      document.getElementById('ctrl-brk-up')!.textContent = 'D: Brake ' + Math.round(t.serviceBrake * 100) + '%';
+      document.getElementById('ctrl-lights')!.classList.toggle('active', t.headlightsOn);
+      document.getElementById('ctrl-wipers')!.classList.toggle('active', t.wipersOn);
+      document.getElementById('journey-progress')!.style.width = (100 * t.distanceMeters / t.totalRouteMeters) + '%';
       spd.textContent = t.speedKmh.toFixed(1);
       document.getElementById('hud-throttle')!.textContent = `N${t.throttleNotch}`;
       document.getElementById('hud-bp')!.textContent = `${t.brakePipeBar.toFixed(1)} bar`;
       document.getElementById('hud-rev')!.textContent =
         t.reverser === 1 ? 'FWD' : t.reverser === -1 ? 'REV' : 'NEU';
       document.getElementById('hud-dist')!.textContent = `${(t.distanceMeters / 1000).toFixed(2)} km`;
-      document.getElementById('hud-next-st')!.textContent = t.atStationName
-        ? `AT ${t.atStationName}`
-        : t.nextStationName;
+      document.getElementById('hud-current-st')!.textContent = t.atStationName
+        ? `At ${t.atStationName} · `
+        : '';
+      document.getElementById('hud-next-st')!.textContent = t.nextStationName;
       document.getElementById('hud-next-dist')!.textContent =
         t.nextStationDistanceMeters >= 1000
           ? `${(t.nextStationDistanceMeters / 1000).toFixed(2)} km`
@@ -904,6 +952,8 @@ function renderSimulatorScreen(root: HTMLElement) {
           : t.nearestSignalAspect === 'YELLOW'
             ? '#facc15'
             : '#22c55e';
+      document.getElementById('traffic-gap')!.textContent = t.nearestAiDistanceMeters === null ? '' :
+        'Nearest train ' + Math.round(t.nearestAiDistanceMeters) + ' m';
       document.getElementById('hud-ai-count')!.textContent = String(t.aiTrafficCount);
       document.getElementById('ctrl-cam')!.textContent = `C: Cam (${t.cameraMode})`;
     }
@@ -923,12 +973,14 @@ function renderSimulatorScreen(root: HTMLElement) {
   document.getElementById('ctrl-cam')!.addEventListener('click', () => sim.cycleCamera());
   document.getElementById('ctrl-rev')!.addEventListener('click', () => sim.cycleReverser());
 
+  document.getElementById('ctrl-wipers')!.onclick = () => sim.toggleWipers();
   const hornBtn = document.getElementById('ctrl-horn')!;
   hornBtn.addEventListener('mousedown', () => sim.startHorn());
   hornBtn.addEventListener('mouseup', () => sim.stopHorn());
   hornBtn.addEventListener('mouseleave', () => sim.stopHorn());
 
   const onKeyDown = (e: KeyboardEvent) => {
+    if (e.repeat && !['KeyW', 'KeyS', 'KeyA', 'KeyD'].includes(e.code)) return;
     if (e.code === 'KeyW' || e.code === 'ArrowUp') sim.adjustThrottle(1);
     else if (e.code === 'KeyS' || e.code === 'ArrowDown') sim.adjustThrottle(-1);
     else if (e.code === 'KeyD' || e.code === 'ArrowRight') sim.adjustServiceBrake(0.2);
@@ -956,7 +1008,7 @@ function renderSimulatorScreen(root: HTMLElement) {
 
 // Subscribe to corridor load completion so MENU/MAP updates automatically
 appStore.subscribe((state, prev) => {
-  if (state.corridorLoaded && !prev.corridorLoaded && state.screen === 'MENU') {
+  if (state.corridorLoaded && !prev.corridorLoaded && state.screen !== 'SIMULATOR') {
     renderApp();
   }
 });

@@ -130,7 +130,8 @@ export function stepTrainPhysics(
   const targetBp = controls.emergencyBrake
     ? 0.0
     : 5.0 - Math.max(0, Math.min(1, controls.serviceBrake)) * 1.8;
-  const bpRate = controls.emergencyBrake ? 4.5 : 1.8;
+  // Longer rakes take longer to propagate a pressure change.
+  const bpRate = (controls.emergencyBrake ? 4.5 : 1.8) / (1 + spec.coachCount * 0.055);
   const brakePipePressureBar =
     state.brakePipePressureBar +
     Math.sign(targetBp - state.brakePipePressureBar) *
@@ -143,7 +144,7 @@ export function stepTrainPhysics(
       ? 0
       : Math.max(0, Math.min(8, controls.throttleNotch)) / 8;
 
-  if (throttleFraction > 0 && controls.serviceBrake < 0.15) {
+  if (throttleFraction > 0 && controls.serviceBrake === 0 && brakePipePressureBar >= 4.95) {
     const maxTeN = spec.maxTractiveEffortKn * 1000;
     const maxPowerW = spec.maxPowerKw * 1000;
     const powerLimitedN = speedAbs > 1.5 ? maxPowerW / speedAbs : maxTeN;
@@ -162,9 +163,7 @@ export function stepTrainPhysics(
   const gradientForceN = -totalMassKg * GRAVITY_MS2 * grade;
 
   // Braking force (N)
-  const brakeRatio = controls.emergencyBrake
-    ? 1.0
-    : Math.max(0, Math.min(1, controls.serviceBrake));
+  const brakeRatio = Math.min(1, Math.max(0, (5 - brakePipePressureBar) / 1.8));
   const brakeDecel = controls.emergencyBrake
     ? spec.emergencyBrakeDecelMs2
     : brakeRatio * spec.maxServiceBrakeDecelMs2;

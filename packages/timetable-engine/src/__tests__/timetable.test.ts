@@ -34,3 +34,24 @@ describe('@railquest/timetable-engine', () => {
     expect(engine.checkCollisionRisk(1000, 0, 150)).toBeNull();
   });
 });
+
+it('brakes for a station, dwells, departs and stops at the route end without wrapping', () => {
+  const engine = new SimulatedTrafficEngine(12000, [{ stationName: 'Call', distanceMeters: 650 }]);
+  engine.spawnDefaultCorridorTraffic(760);
+  const train = engine.aiTrains[0]!;
+  let stopped = false;
+  for (let step = 0; step < 2400; step++) {
+    const before = train.distanceMeters;
+    engine.step(0.1, 760);
+    expect(train.distanceMeters).toBeLessThanOrEqual(before);
+    if (train.dwellRemainingSec > 0) {
+      stopped = true;
+      expect(Math.abs(train.distanceMeters - 650)).toBeLessThan(1);
+      expect(train.velocityMs).toBe(0);
+    }
+  }
+  expect(stopped).toBe(true);
+  expect(train.distanceMeters).toBeGreaterThan(0);
+  expect(train.distanceMeters).toBeLessThan(15);
+  expect(train.velocityMs).toBe(0);
+});

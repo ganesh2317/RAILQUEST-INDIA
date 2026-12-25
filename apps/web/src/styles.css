@@ -505,3 +505,56 @@ body,
   border-radius: 50%;
   display: inline-block;
 }
+
+.home {
+  align-items: flex-start;
+  padding: 5vh 7vw;
+  background: linear-gradient(90deg, #071522 0%, #071522ed 24%, #07152288 50%, transparent 85%),
+    linear-gradient(0deg, #061120c9, transparent 52%), url('/textures/howrah.jpg') center 48% / cover;
+}
+.home .menu-card {
+  margin: auto 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  max-width: 495px;
+}
+.division {
+  color: #ffbc62;
+  letter-spacing: .19em;
+  font: 700 12px system-ui;
+  border-left: 4px solid;
+  padding-left: 12px;
+  margin-bottom: 24px;
+}
+.home .hero-title {
+  font: italic 950 clamp(50px, 7.2vw, 112px)/.92 system-ui;
+  letter-spacing: -.065em;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.hero-title span { display: block; color: #ffac48; }
+.home .hero-sub { font-size: 25px; font-weight: 600; color: white; margin: 24px 0 5px; }
+.route-summary, .journey-note { color: #d4dee9; font-size: 13px; line-height: 1.7; }
+.home .menu-grid { grid-template-columns: 1fr 1fr; gap: 10px; max-width: 430px; }
+.home button { min-height: 48px; border-radius: 6px; background: #102436da; color: white; }
+.home button:hover { background: #254563; }
+.home #menu-start {
+  grid-column: span 2;
+  background: #ffad4b;
+  color: #101e2b;
+  font-size: 17px;
+  border: none;
+}
+.home #menu-start:hover { background: #ffd18c; }
+.menu-card a { color: var(--accent-rail); }
+.journey-note { margin-top: 12px; }
+#train-matches button { color: white; text-align: left; width: 100%; margin-top: 6px; background: #182437; }
+#journey-progress { position: absolute; top: 0; height: 4px; background: #ffad4b; }
+.cab-hud .hud-panel:first-child { flex-shrink: 0; }
+@media (max-width: 1150px) {
+  .cab-hud { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .hud-panel { padding: 6px 10px; }
+  .cab-pill { gap: 6px; font-size: 11px; }
+}
