@@ -75,7 +75,7 @@ export const appStore = createStore<AppState>((set) => ({
   selectedService: SIMULATED_CORRIDOR_SERVICES[0]!,
   selectedLoco: SIMULATION_LOCOMOTIVES[0]!,
   startDistanceMeters: 0,
-  graphicsQuality: 'MEDIUM',
+  graphicsQuality: window.matchMedia('(pointer: coarse)').matches ? 'LOW' : 'MEDIUM',
   audioMuted: false,
 
   setScreen: (screen) => set({ screen }),

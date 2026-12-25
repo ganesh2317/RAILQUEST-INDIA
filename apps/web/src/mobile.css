@@ -1,0 +1,427 @@
+#map-fold,
+.touch-drive {
+  display: none;
+}
+
+@media (max-width: 600px), (max-height: 500px), (pointer: coarse) and (max-width: 1100px) {
+  :root {
+    --safe-top: max(8px, env(safe-area-inset-top));
+    --safe-left: max(10px, env(safe-area-inset-left));
+    --safe-right: max(10px, env(safe-area-inset-right));
+    --safe-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  body {
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+  #app {
+    height: 100dvh;
+  }
+  button,
+  select {
+    touch-action: manipulation;
+  }
+  .screen-shell,
+  .screen-shell.home {
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    overscroll-behavior: contain;
+  }
+  .screen-shell:not(.home) .menu-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .screen-shell .menu-card {
+    flex-shrink: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .menu-card .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 10px;
+  }
+  .menu-card .service-card {
+    min-width: 0;
+    padding: 12px;
+    gap: 5px;
+  }
+  .menu-card select,
+  .search-input {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .menu-card button,
+  .sidebar button,
+  .close-btn,
+  .pause-menu button {
+    min-height: 44px;
+  }
+  .menu-card .secondary-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .menu-card .action-btn {
+    font-size: 12px;
+  }
+  .menu-card > div:has(> #btn-to-preview),
+  .menu-card > div:has(> #btn-start-driving) {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 0;
+    background: #0b1b29;
+  }
+  .menu-card .primary-btn {
+    width: 100%;
+  }
+  .home .menu-card {
+    padding: 12px;
+  }
+  .home .hero-title {
+    font-size: clamp(38px, 12vw, 65px);
+  }
+  .home .hero-sub {
+    font-size: clamp(17px, 5vw, 23px);
+  }
+  .home .division {
+    font-size: 10px;
+    letter-spacing: 0.11em;
+    margin-bottom: 15px;
+  }
+  .home .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home .menu-grid button {
+    padding: 9px 5px;
+  }
+  .bindings div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bindings button {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .pause-menu {
+    padding: 16px;
+    max-height: 90dvh;
+    overflow: auto;
+  }
+  .pause-menu label {
+    grid-template-columns: 30% minmax(0, 1fr) 40px;
+    align-items: center;
+  }
+  .pause-menu input,
+  .pause-menu select {
+    min-width: 0;
+    min-height: 36px;
+  }
+  #map-fold {
+    display: block;
+    margin-left: auto;
+  }
+  .sidebar {
+    top: var(--safe-top);
+    left: var(--safe-left);
+    width: min(360px, calc(100% - var(--safe-left) - var(--safe-right)));
+    max-height: 56dvh;
+    padding: 9px;
+    gap: 8px;
+  }
+  .sidebar > * {
+    flex-shrink: 0;
+  }
+  .sidebar .brand {
+    position: sticky;
+    top: -9px;
+    background: #0c1928;
+    gap: 6px;
+    padding-bottom: 3px;
+  }
+  .brand-title {
+    font-size: 13px;
+  }
+  .sidebar .brand-subtitle,
+  .sidebar.folded > :not(.brand) {
+    display: none;
+  }
+  .sidebar.folded .brand {
+    padding: 0;
+    border: none;
+  }
+  .results-list {
+    max-height: 24dvh;
+  }
+  .result-item {
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+  .detail-card,
+  .provenance-modal {
+    top: auto;
+    bottom: calc(var(--safe-bottom) + 24px);
+    right: var(--safe-right);
+    max-width: calc(100% - var(--safe-left) - var(--safe-right));
+    max-height: 55dvh;
+    overflow: auto;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .screen-shell.home {
+    background:
+      linear-gradient(0deg, #06121f 10%, #06121ff7 47%, #07152230 88%),
+      url('/textures/howrah.jpg') 80% top / auto 55% no-repeat #06121f;
+  }
+  .home .menu-card {
+    margin: auto 0 0;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .sidebar {
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
+    width: min(48vw, 360px);
+  }
+  .home .menu-card {
+    max-width: 410px;
+  }
+  .home .hero-title {
+    font-size: 34px;
+  }
+  .home .hero-title span {
+    display: inline;
+  }
+  .home .hero-sub,
+  .home .menu-grid {
+    margin-top: 8px;
+  }
+  .home .division {
+    margin-bottom: 6px;
+  }
+  .home .menu-grid {
+    gap: 6px;
+  }
+  .home .menu-grid button {
+    min-height: 44px;
+  }
+}
+
+.sim-canvas-host canvas {
+  touch-action: none;
+  display: block;
+}
+@media (max-width: 600px), (max-height: 500px), (pointer: coarse) and (max-width: 1100px) {
+  .sim-root {
+    --dock-height: calc(136px + var(--safe-bottom));
+    --bar-height: calc(52px + var(--safe-top));
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    background: #081725;
+  }
+  .sim-root:not(.minimal) .sim-canvas-host {
+    top: var(--bar-height);
+    height: calc(100% - var(--dock-height) - var(--bar-height));
+  }
+  .sim-root .cab-topbar {
+    top: var(--safe-top);
+    left: var(--safe-left);
+    right: var(--safe-right);
+    height: 48px;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+  .cab-topbar .cab-pill:last-child {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .cab-topbar .cab-pill:last-child > span:first-child {
+    margin-right: auto;
+    font-size: 12px;
+  }
+  .cab-topbar .cab-pill:last-child > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cab-pill #hud-signal-wrap {
+    font-size: 0;
+    gap: 0 !important;
+  }
+  .cab-pill #hud-sig-text {
+    display: none;
+  }
+  .cab-pill #views,
+  .cab-pill #pause {
+    min-height: 44px;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .sim-root .cab-hud {
+    inset: auto 0 0;
+    display: block;
+  }
+  .sim-root .hud-panel:first-child,
+  .sim-root.in-cab .cab-tools,
+  .sim-root .desk,
+  .sim-root .cab-tools #show-desk {
+    display: none;
+  }
+  .sim-root:not(.minimal) .touch-drive {
+    display: block;
+    height: var(--dock-height);
+    padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
+    pointer-events: auto;
+    background: #081725;
+  }
+  .touch-readings {
+    height: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    color: #cfdae6;
+    font: 600 12px system-ui;
+    font-variant-numeric: tabular-nums;
+  }
+  .touch-readings strong {
+    color: #6defd6;
+    font-size: 16px;
+  }
+  .touch-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .touch-actions button {
+    min-height: 44px;
+    padding: 0;
+    border-radius: 9px;
+    background: #1a3044;
+    border: 1px solid #345066;
+    font: 650 13px system-ui;
+    color: white;
+    touch-action: none;
+  }
+  .touch-actions [data-action^='Power'] {
+    color: #071c24;
+    background: #65dfc7;
+  }
+  .touch-actions [data-action='Train brake'] {
+    color: #211807;
+    background: #ffb556;
+  }
+  .touch-actions button[aria-pressed='true'],
+  #touch-more[aria-expanded='true'] {
+    background: #066b69;
+  }
+  #touch-stop {
+    background: #962f30;
+    border-color: #e45e58;
+  }
+  #touch-stop[aria-pressed='true'] {
+    background: #de3736;
+  }
+  .touch-actions button:active {
+    filter: brightness(0.75);
+  }
+  .sim-root .view-strip {
+    top: var(--bar-height);
+    right: var(--safe-right);
+    max-height: calc(100dvh - var(--bar-height) - var(--safe-bottom));
+    overflow: auto;
+    z-index: 5;
+    background: #081725fa;
+  }
+  .view-strip .cab-btn,
+  .sim-root .cab-btn.restore {
+    min-height: 44px;
+  }
+  .sim-root .restore {
+    margin: var(--safe-bottom) var(--safe-left);
+  }
+  .sim-root.desk-open:not(.minimal) .desk {
+    position: absolute;
+    display: flex;
+    background: #081725fa;
+    bottom: var(--dock-height);
+    left: var(--safe-left);
+    right: var(--safe-right);
+    width: auto;
+    margin: auto;
+    padding: 10px;
+    max-height: calc(100dvh - var(--bar-height) - var(--dock-height));
+    overflow-y: auto;
+  }
+  .desk
+    .switches
+    :is(#ctrl-thr-up, #ctrl-thr-dn, #ctrl-brk-up, #ctrl-brk-rel, #ctrl-ebrake, #ctrl-horn, #ctrl-wipers) {
+    display: none;
+  }
+  .desk .handles {
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .handles label {
+    min-width: 0;
+  }
+  .handles output {
+    display: block;
+    float: none;
+  }
+  .handles input {
+    height: 32px;
+    touch-action: none;
+  }
+  .desk .switches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .desk .switches button {
+    min-height: 44px;
+    padding: 4px 1px;
+    white-space: normal;
+    font-size: 12px;
+  }
+  .sim-root.in-cab.desk-open:not(.minimal) .cab-tools {
+    display: block;
+    position: absolute;
+    bottom: calc(var(--dock-height) + 5px);
+    right: var(--safe-right);
+  }
+  .in-cab.desk-open .desk {
+    bottom: calc(var(--dock-height) + 52px) !important;
+    max-height: calc(100dvh - var(--bar-height) - var(--dock-height) - 52px) !important;
+  }
+  #rain {
+    min-height: 44px;
+  }
+  #warning {
+    top: calc(var(--bar-height) + 5px);
+    bottom: auto;
+    width: max-content;
+    max-width: 92vw;
+    text-align: center;
+    font-size: 12px;
+    pointer-events: none;
+  }
+}
+@media (min-width: 640px) and (max-height: 500px),
+  (pointer: coarse) and (min-width: 640px) and (max-width: 1100px) {
+  .sim-root {
+    --dock-height: calc(82px + var(--safe-bottom));
+  }
+  .touch-actions {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .touch-actions button {
+    font-size: 12px;
+  }
+  .desk .switches {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .sim-root .view-strip {
+    width: 520px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

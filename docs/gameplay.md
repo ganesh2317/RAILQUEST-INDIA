@@ -1,5 +1,15 @@
 # Gameplay & Application Screens
 
+## Playing on a phone
+
+Select **Start Journey**, choose a service, review the locomotive and coaches, then tap **Start driving**. Rotate the phone during a journey to switch layouts.
+
+- Tap **Power +** to accelerate and **Power −** to reduce power. Use **Brake +** to apply the train brake and **Release** to release both brakes. After an emergency stop, tap **Reset** at zero speed.
+- Hold **Horn** to sound it. Tap **More** for the three sliders, lights, reverser, doors and other switches. Electric locomotives also have a pantograph switch.
+- Tap the current camera name to switch views. Drag the scenery to look around or pinch to zoom. In the cab, drag a lever vertically to operate it.
+- Tap **Pause** to resume, restart or leave the journey. Switching away from the browser pauses driving.
+- On the map, tap **Hide** for more space and **Search** to reopen the panel.
+
 ## Screen 1: Main Railway Map
 - Interactive MapLibre GL JS geographical map centered on the Bengaluru–Hubballi corridor (Karnataka, India).
 - Displays verified railway alignments (never straight lines between cities; incomplete geometry is explicitly styled/labelled as incomplete).

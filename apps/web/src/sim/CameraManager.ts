@@ -73,15 +73,32 @@ export class CameraManager {
     this.orbit.maxDistance = 400;
     this.orbit.maxPolarAngle = Math.PI / 2;
     const options = { signal: this.events.signal };
-    canvas.addEventListener('pointerdown', (e) => canvas.setPointerCapture(e.pointerId), options);
+    const pointers = new Map<number, THREE.Vector2>();
+    canvas.addEventListener('pointerdown', (event) => {
+      if (this.orbit.enabled) return;
+      canvas.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, new THREE.Vector2(event.clientX,event.clientY));
+    }, options);
+    canvas.addEventListener('lostpointercapture', event => pointers.delete(event.pointerId), options);
     canvas.addEventListener(
       'pointermove',
       (e) => {
-        if (!e.buttons || this.orbit.enabled || !canvas.hasPointerCapture(e.pointerId)) return;
+        const point = pointers.get(e.pointerId);
+        if (!point || this.orbit.enabled || !canvas.hasPointerCapture(e.pointerId)) return;
+        const dx = e.clientX - point.x;
+        const dy = e.clientY - point.y;
+        if (pointers.size > 1) {
+          const other = [...pointers.values()].find(p => p !== point)!;
+          const before = point.distanceTo(other);
+          point.set(e.clientX,e.clientY);
+          this.fov = THREE.MathUtils.clamp(this.fov + (before - point.distanceTo(other)) * .14,35,85);
+          return;
+        }
+        point.set(e.clientX,e.clientY);
         const inside = this.mode === 'CAB' || this.mode === 'PASSENGER';
         const range = inside ? 0.58 : Math.PI;
-        this.yaw = THREE.MathUtils.clamp(this.yaw - e.movementX * 0.006, -range, range);
-        this.pitch = THREE.MathUtils.clamp(this.pitch - e.movementY * 0.005, -0.38, 0.38);
+        this.yaw = THREE.MathUtils.clamp(this.yaw - dx * 0.006, -range, range);
+        this.pitch = THREE.MathUtils.clamp(this.pitch - dy * 0.005, -0.38, 0.38);
       },
       options,
     );
@@ -130,8 +147,11 @@ export class CameraManager {
     const camera = this.camera;
     const local = (x: number, y: number, z: number) =>
       new THREE.Vector3(x, y, z).applyQuaternion(loco.quaternion).add(loco.position);
-    if (camera.fov !== this.fov) {
-      camera.fov = this.fov;
+    // Preserve enough horizontal space for the desk and train in portrait.
+    const portrait = Math.max(0,1-camera.aspect);
+    const verticalFov = Math.min(96,this.fov + portrait * 58);
+    if (camera.fov !== verticalFov) {
+      camera.fov = verticalFov;
       camera.updateProjectionMatrix();
     }
     if (this.reset && !this.transitionStart)

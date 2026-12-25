@@ -125,6 +125,7 @@ export class RailwaySimulator3D {
   private route: CorridorRoute;
   private locoSpec: LocomotiveSimSpec;
   private quality: GraphicsQuality;
+  private readonly lowPixelRatio = window.matchMedia('(pointer: coarse)').matches ? 1 : 0.6;
 
   private renderer: THREE.WebGLRenderer;
   private scene: THREE.Scene;
@@ -216,7 +217,7 @@ export class RailwaySimulator3D {
       powerPreference: 'high-performance',
     });
     this.renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio, quality === 'HIGH' ? 2 : quality === 'MEDIUM' ? 1.25 : 0.6)
+      Math.min(window.devicePixelRatio, quality === 'HIGH' ? 2 : quality === 'MEDIUM' ? 1.25 : this.lowPixelRatio)
     );
     this.renderer.setSize(container.clientWidth, container.clientHeight);
     this.renderer.shadowMap.enabled = quality === 'HIGH';
@@ -318,7 +319,7 @@ export class RailwaySimulator3D {
     this.bindCabControls();
     this.setRain(locoSpec.classCode === 'WDP-4D');
     this.rebuildTrackWindow(startDistanceMeters);
-    window.addEventListener('resize', this.handleResize);
+    this.resizeObserver.observe(container);
     this.lastTimeMs = performance.now();
     this.loop(this.lastTimeMs);
   }
@@ -331,6 +332,8 @@ export class RailwaySimulator3D {
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
   };
+
+  private resizeObserver = new ResizeObserver(() => this.handleResize());
 
   private rebuildTrackWindow(centerMeters: number): void {
     this.lastTrackWindowCenter = centerMeters;
@@ -716,7 +719,7 @@ export class RailwaySimulator3D {
 
   setQuality(quality: GraphicsQuality) {
     this.quality = quality;
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality === 'HIGH' ? 2 : quality === 'MEDIUM' ? 1.25 : 0.6));
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality === 'HIGH' ? 2 : quality === 'MEDIUM' ? 1.25 : this.lowPixelRatio));
     this.renderer.shadowMap.enabled = quality === 'HIGH';
     this.sunLight.castShadow = quality === 'HIGH';
     this.lastTrackWindowCenter = -Infinity;
@@ -993,7 +996,7 @@ export class RailwaySimulator3D {
   dispose(): void {
     this.disposed = true;
     cancelAnimationFrame(this.animFrameId);
-    window.removeEventListener('resize', this.handleResize);
+    this.resizeObserver.disconnect();
     this.cabEvents.abort();
     this.cameras.dispose();
     this.audio.dispose();

@@ -7,6 +7,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
 import './styles.css';
+import './mobile.css';
 import {
   searchStations,
   type StationFeatureLike,
@@ -283,7 +284,7 @@ function renderTrainsScreen(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>('[data-svc-id]').forEach((card) => {
     card.addEventListener('click', () => {
       chooseService(card.dataset.svcId!);
-      renderApp();
+      root.querySelectorAll('[data-svc-id]').forEach(item => item.classList.toggle('selected', item === card));
     });
   });
 }
@@ -375,7 +376,7 @@ function renderPreviewScreen(root: HTMLElement) {
       const loco = SIMULATION_LOCOMOTIVES.find((l) => l.classCode === el.dataset.loco);
       if (loco) {
         appStore.getState().setSelectedLoco(loco);
-        renderApp();
+        root.querySelectorAll('[data-loco]').forEach(item => item.classList.toggle('selected', item === el));
       }
     });
   });
@@ -492,6 +493,7 @@ function renderMapScreen(root: HTMLElement) {
             <div class="brand-title">RAILQUEST INDIA</div>
             <div class="brand-subtitle">Bengaluru – Hubballi Corridor (SWR)</div>
           </div>
+          <button class="close-btn" id="map-fold" aria-expanded="true" type="button">Hide</button>
           <button class="close-btn" id="btn-map-menu" type="button">Menu</button>
         </div>
 
@@ -582,6 +584,15 @@ function renderMapScreen(root: HTMLElement) {
     fitBoundsOptions: { padding: 48 },
   });
   activeMap = map;
+  const sidebar = document.getElementById('sidebar')!;
+  const fold = document.getElementById('map-fold')!;
+  function setCollapsed(collapsed: boolean) {
+    sidebar.classList.toggle('folded', collapsed);
+    sidebar.scrollTop = 0;
+    fold.textContent = collapsed ? 'Search' : 'Hide';
+    fold.setAttribute('aria-expanded', String(!collapsed));
+  }
+  fold.onclick = () => setCollapsed(!sidebar.classList.contains('folded'));
 
   map.addControl(new maplibregl.NavigationControl(), 'bottom-left');
   map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
@@ -636,6 +647,7 @@ function renderMapScreen(root: HTMLElement) {
   });
 
   document.getElementById('btn-fit-corridor')!.addEventListener('click', () => {
+    if (fold.offsetWidth) setCollapsed(true);
     map.fitBounds(CORRIDOR_BOUNDS, { padding: 48, duration: 600 });
   });
 
@@ -693,6 +705,10 @@ function renderMapScreen(root: HTMLElement) {
 
   function selectStation(station: StationFeatureLike, mapInstance: maplibregl.Map) {
     mapStore.getState().setSelectedStation(station);
+    if (fold.offsetWidth) {
+      root.querySelector<HTMLInputElement>('#station-search-input')?.blur();
+      setCollapsed(true);
+    }
     mapInstance.flyTo({
       center: station.geometry.coordinates,
       zoom: Math.max(mapInstance.getZoom(), 11.5),

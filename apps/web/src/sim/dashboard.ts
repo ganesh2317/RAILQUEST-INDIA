@@ -52,6 +52,24 @@ export function drivingDesk(electric: boolean) {
         ${buttons.map(([id, action]) => `<button type="button" class="cab-btn ${id === 'ebrake' ? 'danger' : ''}" id="ctrl-${id}" data-action="${action}">${action}</button>`).join('')}
       </div>
     </div>
+    <section class="touch-drive" aria-label="Touch driving controls">
+      <div class="touch-readings">
+        <strong id="touch-speed"></strong>
+        <span id="touch-power"></span>
+        <span id="touch-brake"></span>
+        <span id="touch-direction"></span>
+      </div>
+      <div class="touch-actions">
+        <button data-action="Power −">Power −</button>
+        <button data-action="Power +">Power +</button>
+        <button data-action="Train brake">Brake +</button>
+        <button data-action="Release all">Release</button>
+        <button data-action="Horn" id="touch-horn">Horn</button>
+        <button data-action="Wipers" id="touch-wipers">Wipers</button>
+        <button id="touch-more" aria-expanded="false">More</button>
+        <button data-action="Emergency" id="touch-stop" aria-label="Emergency brake">E-brake</button>
+      </div>
+    </section>
     <div id="warning" role="status"></div>
     <button class="cab-btn restore" data-action="Dashboard">Show HUD</button>`;
 }
@@ -71,6 +89,14 @@ export function LocomotiveDashboard(t: SimulatorTelemetry) {
     if (!lever.matches(':active')) lever.value = String(value);
     byId('read' + i).textContent = i ? value + '%' : 'N' + value + ' · ' + Math.round(t.effort) + ' kN';
   });
+  byId('touch-speed').textContent = t.speedKmh.toFixed(1) + ' km/h';
+  byId('touch-power').textContent = 'N' + t.throttleNotch + ' · ' + Math.round(t.effort) + ' kN';
+  byId('touch-brake').textContent = 'Brake ' + readouts[1] + '%';
+  byId('touch-direction').textContent = ['REV', 'NEU', 'FWD'][t.reverser + 1]!;
+  byId('touch-stop').textContent = t.emergencyBrake ? 'Reset' : 'E-brake';
+  byId('touch-stop').setAttribute('aria-pressed',String(t.emergencyBrake));
+  byId('touch-horn').setAttribute('aria-pressed',String(t.horn));
+  byId('touch-wipers').setAttribute('aria-pressed',String(t.wipersOn));
   byId('ctrl-ebrake').textContent = t.emergencyBrake ? 'Reset emergency' : 'Emergency';
   byId('ctrl-brk-up').textContent = 'Train ' + readouts[1] + '%';
   const views = byId('views');
@@ -198,15 +224,25 @@ function PauseMenu(sim: RailwaySimulator3D, render: () => void) {
 export function bindDesk(sim: RailwaySimulator3D, render: () => void) {
   const pause = PauseMenu(sim, render);
   const views = byId('views');
+  const more = byId('touch-more');
+  const tools = byId('show-desk');
+  const root = views.closest('.sim-root')!;
+  const setDesk = (open: boolean) => {
+    root.classList.toggle('desk-open',open);
+    tools.setAttribute('aria-expanded', String(open));
+    tools.textContent = open ? 'Close controls' : 'Controls';
+    more.setAttribute('aria-expanded',String(open));
+    more.textContent = open ? 'Close' : 'More';
+  };
   views.onclick = () => {
+    setDesk(false);
     const open = views.closest('.sim-root')!.classList.toggle('choose-view');
     views.setAttribute('aria-expanded', String(open));
   };
-  const tools = byId('show-desk');
-  tools.onclick = () => {
-    const expanded = tools.closest('.sim-root')!.classList.toggle('desk-open');
-    tools.setAttribute('aria-expanded', String(expanded));
-    tools.textContent = expanded ? 'Close controls' : 'Controls';
+  more.onclick = tools.onclick = () => {
+    root.classList.remove('choose-view');
+    views.setAttribute('aria-expanded','false');
+    setDesk(!root.classList.contains('desk-open'));
   };
   byId('rain').setAttribute('aria-pressed', String(sim.raining));
   byId('rain').onclick = () => {
@@ -217,6 +253,9 @@ export function bindDesk(sim: RailwaySimulator3D, render: () => void) {
   const { brakes, state } = controller;
   const eventScope = new AbortController();
   const options = { signal: eventScope.signal };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !pause.dialog.open) pause.toggle();
+  }, options);
   const actions: Record<string, () => boolean | void> = {
     'Power +': () => controller.power(state.throttleNotch + 1),
     'Power −': () => controller.power(state.throttleNotch - 1),
@@ -245,7 +284,8 @@ export function bindDesk(sim: RailwaySimulator3D, render: () => void) {
     'Return to train': () => rig.select('CHASE'),
     'New post': () => rig.nextPost(),
     Dashboard: () => {
-      document.querySelector('.sim-root')!.classList.toggle('minimal');
+      setDesk(false);
+      root.classList.toggle('minimal');
     },
   };
   function run(action: string) {
