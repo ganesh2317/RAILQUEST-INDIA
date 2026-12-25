@@ -41,4 +41,4 @@ docs/                   # Architecture, data sources, licensing, schema, progres
 
 ## Current Status
 
-**Phase 0 (Foundation & Architecture)** is complete. Awaiting approval to proceed to **Phase 1 (Geographical Map & Corridor Data Ingestion)**.
+The desktop browser simulator includes corridor map search, three locomotive classes, ICF and LHB formations, eight driving views and simulated traffic. See the [driving guide](docs/gameplay.md#driving-guide).

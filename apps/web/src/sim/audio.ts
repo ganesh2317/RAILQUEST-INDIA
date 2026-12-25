@@ -57,11 +57,35 @@ export class TrainAudioEngine {
   setMuted(muted: boolean): void {
     this.muted = muted;
     if (muted) {
+      void this.ctx?.suspend();
       this.stopHorn();
       if (this.rumbleGain && this.ctx) {
         this.rumbleGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
       }
     }
+  }
+
+  pause(paused: boolean) {
+    if (paused) {
+      this.stopHorn();
+      void this.ctx?.suspend();
+    } else if (!this.muted) {
+      if (!this.ctx) this.initialize(false);
+      else void this.ctx.resume();
+    }
+  }
+
+  feedback(frequency = 480, duration = 0.045) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const tone = ctx.createOscillator();
+    const envelope = ctx.createGain();
+    tone.frequency.value = frequency;
+    envelope.gain.setValueAtTime(0.07, ctx.currentTime);
+    envelope.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    tone.connect(envelope).connect(ctx.destination);
+    tone.start();
+    tone.stop(ctx.currentTime + duration);
   }
 
   startHorn(): void {
@@ -138,10 +162,11 @@ export class TrainAudioEngine {
       const speedAbs = Math.abs(speedMs);
       const attenuation = cab ? 0.42 : 1;
       const time = ctx.currentTime;
+      const applying = pipe < this.lastPipe;
       if (pipe > this.lastPipe) this.releaseUntil = time + 0.35;
       this.lastPipe = pipe;
       const releasing = time < this.releaseUntil;
-      const volume = (station ? 0.018 : 0.008) + speedAbs * 0.002 + (releasing ? 0.12 : 0);
+      const volume = (station ? 0.018 : 0.008) + speedAbs * 0.002 + (releasing || applying ? 0.12 : 0);
       this.ambience?.gain.setTargetAtTime(volume * attenuation, time, 0.08);
       this.compressor?.gain.setTargetAtTime(releasing ? 0.032 * attenuation : 0, time, 0.12);
       const joint = Math.floor(distance / 13);

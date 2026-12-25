@@ -1,3 +1,6 @@
+import { loadStock } from './sim/rollingStock.ts';
+import { ControlSettings } from './sim/ControlSettings.ts';
+import { drivingDesk, bindDesk, LocomotiveDashboard } from './sim/dashboard.ts';
 import * as maplibregl from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -232,7 +235,7 @@ function renderTrainsScreen(root: HTMLElement) {
           ${filtered
             .map(
               (svc) => `
-            <div class="service-card ${s.selectedService.id === svc.id ? 'selected' : ''}" data-svc-id="${svc.id}">
+            <button type="button" class="service-card ${s.selectedService.id === svc.id ? 'selected' : ''}" data-svc-id="${svc.id}">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <strong>${escapeHtml(svc.serviceCode)}</strong>
                 <span class="badge-sim">${svc.verificationStatus === "VERIFIED_OFFICIAL" ? "TAG 2023–24" : "SIMULATED"}</span>
@@ -243,8 +246,8 @@ function renderTrainsScreen(root: HTMLElement) {
               </div>
               <div style="font-size:11px;color:#cbd5e1;">${svc.operatingDaysLabel} · ${timetableLabel(svc)}</div>
               <div style="font-size:12px;">${escapeHtml(svc.summaryStops.join(' · '))}</div>
-              <div style="font-size:11px;color:var(--accent-rail);">Default Loco: ${escapeHtml(svc.defaultLocoClass)} (Sim Default)</div>
-            </div>`
+              <div style="font-size:11px;color:var(--accent-rail);">${escapeHtml(svc.defaultLocoClass)} · Simulation default</div>
+            </button>`
             )
             .join('')}
         </div>
@@ -312,25 +315,31 @@ function renderPreviewScreen(root: HTMLElement) {
         </div>
 
         <div style="margin-top:18px;">
-          <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Select Locomotive Configuration (Simulation Defaults)</div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Locomotive · Simulation defaults</div>
           <div class="card-grid" style="margin-top:8px;">
             ${SIMULATION_LOCOMOTIVES.map(
               (loco) => `
-              <div class="service-card ${s.selectedLoco.classCode === loco.classCode ? 'selected' : ''}" data-loco="${loco.classCode}">
+              <button type="button" class="service-card ${s.selectedLoco.classCode === loco.classCode ? 'selected' : ''}" data-loco="${loco.classCode}">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <strong>${escapeHtml(loco.classCode)}</strong>
                   <span class="badge-sim">${escapeHtml(loco.dataOrigin)}</span>
                 </div>
                 <div style="font-size:12px;color:#cbd5e1;">${escapeHtml(loco.displayName)}</div>
                 <div style="font-size:11px;color:var(--text-muted);">${loco.maxPowerKw} kW · ${loco.maxTractiveEffortKn} kN · Max ${loco.maxSpeedKmh} km/h</div>
-              </div>`
+              </button>`
             ).join('')}
           </div>
         </div>
 
         <div style="margin-top:18px;">
+          <label>Passenger rake
+            <select class="search-input" id="coach-type">
+              <option value="LHB" ${s.coachType === 'LHB' ? 'selected' : ''}>LHB · Red & grey · AC three-tier</option>
+              <option value="ICF" ${s.coachType === 'ICF' ? 'selected' : ''}>ICF · Indian Railways blue · Sleeper</option>
+            </select>
+          </label>
           <label for="start-station-select" style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">
-            Start near a station · Free drive from any mapped point below
+            Starting station
           </label>
           <select id="start-station-select" class="search-input">
             ${stops
@@ -345,7 +354,7 @@ function renderPreviewScreen(root: HTMLElement) {
 
         <div style="margin-top:22px;display:flex;justify-content:flex-end;gap:12px;">
           <button class="primary-btn" id="btn-start-driving" type="button" ${!s.corridorLoaded ? 'disabled' : ''}>
-            Start Driving 3D Simulator →
+            Start driving →
           </button>
         </div>
       </div>
@@ -371,12 +380,25 @@ function renderPreviewScreen(root: HTMLElement) {
     });
   });
 
+  const rake = root.querySelector<HTMLSelectElement>('#coach-type')!;
+  rake.onchange = () => appStore.getState().setCoachType(rake.value === 'ICF' ? 'ICF' : 'LHB');
   const startSel = document.getElementById('start-station-select') as HTMLSelectElement;
   startSel.addEventListener('change', () => {
     appStore.getState().setStartDistanceMeters(Number(startSel.value) || 0);
   });
 
-  document.getElementById('btn-start-driving')!.addEventListener('click', () => {
+  const start = root.querySelector<HTMLButtonElement>('#btn-start-driving')!;
+  start.addEventListener('click', async () => {
+    start.disabled = true;
+    start.textContent = 'Loading rolling stock…';
+    try { await loadStock(); }
+    catch (error) {
+      console.error(error);
+      start.disabled = false;
+      start.textContent = 'Model download failed · Retry';
+      return;
+    }
+    if (!start.isConnected) return;
     appStore.getState().setStartDistanceMeters(Number(startSel.value) || 0);
     appStore.getState().setScreen('SIMULATOR');
     renderApp();
@@ -415,6 +437,7 @@ function renderSettingsScreen(root: HTMLElement) {
     </div>
   `;
 
+  ControlSettings(root.querySelector('.menu-card')!);
   document.getElementById('btn-set-back')!.addEventListener('click', () => {
     appStore.getState().setScreen('MENU');
     renderApp();
@@ -446,6 +469,7 @@ function renderAboutScreen(root: HTMLElement) {
           <p><strong>Official Topology Reference:</strong> ${escapeHtml(prov?.sourceVerification.officialTopologySource.documentRef ?? 'SWR 2026 System Map')} (<span class="badge-verified">VERIFIED_OFFICIAL</span>)</p>
           <p><strong>Track &amp; Station Geometry:</strong> OpenStreetMap Overpass API (${escapeHtml(prov?.sourceVerification.geometrySource.license ?? 'ODbL 1.0')}) (<span class="badge-verified">VERIFIED_OPEN_DATA</span>)</p>
           <p>12079 / 12080 · <a href="https://rb.indianrailways.gov.in/uploads/directorate/coaching/TAG_2023-24/Janshatabdi_Exp.pdf">Indian Railways TAG 2023–24</a>. Other services, stock and operations use simulation defaults.</p>
+          <p>WAP-7, WAP-4, WDP-4D, ICF and LHB models by <a href="https://factory.railisland.com/">Rail Island</a> (CC0). Cab and passenger interiors are representative.</p>
           <p>Menu photo · <a href="https://commons.wikimedia.org/wiki/File:Hool_SF_Express_with_HWH_WAP-7.jpg">Hool SF Express at Suri by ATRIYA MAZUMDAR</a>, resized and cropped under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Sky and materials by Poly Haven (CC0).</p>
         </div>
       </div>
@@ -859,7 +883,7 @@ function renderSimulatorScreen(root: HTMLElement) {
       <div class="cab-topbar">
         <div class="cab-pill">
           <strong>${escapeHtml(s.selectedService.serviceCode)}</strong>
-          <span>${escapeHtml(s.selectedLoco.classCode)}</span>
+          <span>${escapeHtml(s.selectedLoco.classCode)} · ${s.coachType}</span>
           <span class="badge-sim">SIMULATED TRAFFIC &amp; SIGNALS</span>
         </div>
         <div class="cab-pill">
@@ -868,8 +892,11 @@ function renderSimulatorScreen(root: HTMLElement) {
             Signal: <span class="sig-dot" id="hud-sig-dot" style="background:#22c55e;"></span>
             <strong id="hud-sig-text">GREEN</strong>
           </span>
+          <span id="hud-limit"></span>
           <span id="traffic-gap"></span>
           <span>AI Trains: <strong id="hud-ai-count">0</strong></span>
+          <button class="cab-btn" id="views" aria-expanded="false" aria-controls="camera-list">Camera</button>
+          <button class="cab-btn" id="pause">Pause</button>
           <button class="cab-btn" id="btn-sim-exit" type="button">Exit</button>
         </div>
       </div>
@@ -898,18 +925,7 @@ function renderSimulatorScreen(root: HTMLElement) {
           </div>
         </div>
 
-        <div class="hud-panel" style="flex-wrap:wrap;gap:8px;">
-          <button class="cab-btn" id="ctrl-thr-up" type="button">W: Thr +</button>
-          <button class="cab-btn" id="ctrl-thr-dn" type="button">S: Thr -</button>
-          <button class="cab-btn" id="ctrl-brk-up" type="button">D: Brake +</button>
-          <button class="cab-btn" id="ctrl-brk-rel" type="button">A: Release</button>
-          <button class="cab-btn danger" id="ctrl-ebrake" type="button">Space: E-Brake</button>
-          <button class="cab-btn" id="ctrl-horn" type="button">H: Horn</button>
-          <button class="cab-btn" id="ctrl-lights" type="button">L: Lights</button>
-          <button class="cab-btn" id="ctrl-cam" type="button">C: Cam (CHASE)</button>
-          <button class="cab-btn" id="ctrl-wipers" type="button">V: Wipers</button>
-          <button class="cab-btn" id="ctrl-rev" type="button">R: Rev</button>
-        </div>
+        ${drivingDesk(s.selectedLoco.tractionType === 'ELECTRIC_AC')}
       </div>
     </div>
   `;
@@ -918,18 +934,16 @@ function renderSimulatorScreen(root: HTMLElement) {
   const sim = new RailwaySimulator3D(
     host,
     journeyRoute(s.route, s.selectedService.direction, s.selectedService.destinationCode),
-    s.selectedLoco,
+    s.coachType === 'ICF' ? {...s.selectedLoco,coachMassTonnes:48,maxSpeedKmh:110} : s.selectedLoco,
     s.startDistanceMeters,
     s.graphicsQuality,
     s.audioMuted,
+    s.coachType,
     (t: SimulatorTelemetry) => {
       const spd = document.getElementById('hud-speed');
       if (!spd) return;
       document.getElementById('hud-max-spd')!.textContent = String(t.maxSpeedKmh);
-      document.getElementById('ctrl-ebrake')!.textContent = t.emergencyBrake ? 'Release emergency' : 'Space: E-Brake';
-      document.getElementById('ctrl-brk-up')!.textContent = 'D: Brake ' + Math.round(t.serviceBrake * 100) + '%';
-      document.getElementById('ctrl-lights')!.classList.toggle('active', t.headlightsOn);
-      document.getElementById('ctrl-wipers')!.classList.toggle('active', t.wipersOn);
+      LocomotiveDashboard(t);
       document.getElementById('journey-progress')!.style.width = (100 * t.distanceMeters / t.totalRouteMeters) + '%';
       spd.textContent = t.speedKmh.toFixed(1);
       document.getElementById('hud-throttle')!.textContent = `N${t.throttleNotch}`;
@@ -955,55 +969,10 @@ function renderSimulatorScreen(root: HTMLElement) {
       document.getElementById('traffic-gap')!.textContent = t.nearestAiDistanceMeters === null ? '' :
         'Nearest train ' + Math.round(t.nearestAiDistanceMeters) + ' m';
       document.getElementById('hud-ai-count')!.textContent = String(t.aiTrafficCount);
-      document.getElementById('ctrl-cam')!.textContent = `C: Cam (${t.cameraMode})`;
     }
   );
   activeSim = sim;
-
-  document.getElementById('btn-sim-exit')!.addEventListener('click', () => {
-    appStore.getState().setScreen('MENU');
-    renderApp();
-  });
-  document.getElementById('ctrl-thr-up')!.addEventListener('click', () => sim.adjustThrottle(1));
-  document.getElementById('ctrl-thr-dn')!.addEventListener('click', () => sim.adjustThrottle(-1));
-  document.getElementById('ctrl-brk-up')!.addEventListener('click', () => sim.adjustServiceBrake(0.25));
-  document.getElementById('ctrl-brk-rel')!.addEventListener('click', () => sim.setServiceBrake(0));
-  document.getElementById('ctrl-ebrake')!.addEventListener('click', () => sim.toggleEmergencyBrake());
-  document.getElementById('ctrl-lights')!.addEventListener('click', () => sim.toggleHeadlights());
-  document.getElementById('ctrl-cam')!.addEventListener('click', () => sim.cycleCamera());
-  document.getElementById('ctrl-rev')!.addEventListener('click', () => sim.cycleReverser());
-
-  document.getElementById('ctrl-wipers')!.onclick = () => sim.toggleWipers();
-  const hornBtn = document.getElementById('ctrl-horn')!;
-  hornBtn.addEventListener('mousedown', () => sim.startHorn());
-  hornBtn.addEventListener('mouseup', () => sim.stopHorn());
-  hornBtn.addEventListener('mouseleave', () => sim.stopHorn());
-
-  const onKeyDown = (e: KeyboardEvent) => {
-    if (e.repeat && !['KeyW', 'KeyS', 'KeyA', 'KeyD'].includes(e.code)) return;
-    if (e.code === 'KeyW' || e.code === 'ArrowUp') sim.adjustThrottle(1);
-    else if (e.code === 'KeyS' || e.code === 'ArrowDown') sim.adjustThrottle(-1);
-    else if (e.code === 'KeyD' || e.code === 'ArrowRight') sim.adjustServiceBrake(0.2);
-    else if (e.code === 'KeyA' || e.code === 'ArrowLeft') sim.adjustServiceBrake(-0.2);
-    else if (e.code === 'Space') {
-      e.preventDefault();
-      sim.toggleEmergencyBrake();
-    } else if (e.code === 'KeyH') sim.startHorn();
-    else if (e.code === 'KeyL') sim.toggleHeadlights();
-    else if (e.code === 'KeyC') sim.cycleCamera();
-    else if (e.code === 'KeyR') sim.cycleReverser();
-    else if (e.code === 'KeyV') sim.toggleWipers();
-  };
-  const onKeyUp = (e: KeyboardEvent) => {
-    if (e.code === 'KeyH') sim.stopHorn();
-  };
-
-  window.addEventListener('keydown', onKeyDown);
-  window.addEventListener('keyup', onKeyUp);
-  activeKeyCleanup = () => {
-    window.removeEventListener('keydown', onKeyDown);
-    window.removeEventListener('keyup', onKeyUp);
-  };
+  activeKeyCleanup = bindDesk(sim,renderApp);
 }
 
 // Subscribe to corridor load completion so MENU/MAP updates automatically

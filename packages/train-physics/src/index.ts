@@ -86,6 +86,10 @@ export interface TrainControls {
   reverser: ReverserPosition; // -1, 0, 1
   serviceBrake: number; // 0..1
   emergencyBrake: boolean;
+  independentBrake?: number;
+  sanding?: boolean;
+  pantographUp?: boolean;
+  doorsOpen?: boolean;
 }
 
 export interface TrainPhysicsState {
@@ -144,12 +148,19 @@ export function stepTrainPhysics(
       ? 0
       : Math.max(0, Math.min(8, controls.throttleNotch)) / 8;
 
-  if (throttleFraction > 0 && controls.serviceBrake === 0 && brakePipePressureBar >= 4.95) {
+  const independent = Math.max(0, Math.min(1, controls.independentBrake ?? 0));
+  const powered = spec.tractionType !== 'ELECTRIC_AC' || controls.pantographUp !== false;
+  if (powered && !controls.doorsOpen && !independent && throttleFraction > 0 && controls.serviceBrake === 0 && brakePipePressureBar >= 4.95) {
     const maxTeN = spec.maxTractiveEffortKn * 1000;
     const maxPowerW = spec.maxPowerKw * 1000;
     const powerLimitedN = speedAbs > 1.5 ? maxPowerW / speedAbs : maxTeN;
     const availableTeN = Math.min(maxTeN, powerLimitedN);
-    tractiveForceN = availableTeN * throttleFraction * controls.reverser;
+    // Representative dry-rail adhesion. Sand increases the starting grip limit.
+    const adhesion = (controls.sanding ? 0.31 : 0.245) * spec.locoMassTonnes * 1000 * GRAVITY_MS2;
+    const demand = Math.min(adhesion, availableTeN * throttleFraction);
+    const previous = state.tractiveEffortKn * 1000;
+    const ramp = maxTeN * dtSeconds / 1.5;
+    tractiveForceN = (previous + Math.max(-ramp, Math.min(ramp, demand - previous))) * controls.reverser;
   }
 
   // Davis rolling + aerodynamic resistance (N)
@@ -167,9 +178,12 @@ export function stepTrainPhysics(
   const brakeDecel = controls.emergencyBrake
     ? spec.emergencyBrakeDecelMs2
     : brakeRatio * spec.maxServiceBrakeDecelMs2;
-  const brakeMagN = totalMassKg * brakeDecel;
+  // Avoid double counting the locomotive cylinders during train braking.
+  const extraLocoDecel = Math.max(0, independent * spec.emergencyBrakeDecelMs2 - brakeDecel);
+  const brakeMagN = totalMassKg * brakeDecel + spec.locoMassTonnes * 1000 * extraLocoDecel;
   const brakingForceN =
-    speedAbs > 0.02 ? -Math.sign(state.velocityMs) * brakeMagN : 0;
+    speedAbs > 0 ? -Math.sign(state.velocityMs) * brakeMagN :
+      -Math.sign(gradientForceN) * Math.min(brakeMagN, Math.abs(gradientForceN));
 
   const netForceN = tractiveForceN + resistanceForceN + gradientForceN + brakingForceN;
   const accelMs2 = netForceN / totalMassKg;
@@ -184,7 +198,7 @@ export function stepTrainPhysics(
   ) {
     nextVelocityMs = 0;
   }
-  if (speedAbs < 0.03 && Math.abs(tractiveForceN) < resistanceMagN * 0.5 && brakeRatio > 0.05) {
+  if (speedAbs < 0.03 && Math.abs(tractiveForceN) < resistanceMagN * 0.5 && brakeMagN > Math.abs(gradientForceN)) {
     nextVelocityMs = 0;
   }
 

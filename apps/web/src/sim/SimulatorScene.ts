@@ -13,22 +13,32 @@ import {
   createInitialPhysicsState,
   stepTrainPhysics,
   type LocomotiveSimSpec,
-  type TrainControls,
   type TrainPhysicsState,
 } from '@railquest/train-physics';
 import {
   SimulatedTrafficEngine,
   type SignalAspect,
 } from '@railquest/timetable-engine';
-import { createLhbCoachMesh, createLocomotiveMesh } from './rollingStock.ts';
+import { vehicle, lengthMeters, type CoachType, createLocomotiveMesh } from './rollingStock.ts';
 import { createCorridorPbrMaterials, type PbrMaterialSet } from './pbrMaterials.ts';
 import { createDriverCabinRig, type DriverCabinRig } from './cabin.ts';
 import { TrainAudioEngine } from './audio.ts';
 
-export type CameraMode = 'CAB' | 'CHASE' | 'TRACKSIDE';
+import { CameraManager, passengerBay, type CameraMode } from './CameraManager.ts';
+import { TrainController } from './TrainController.ts';
+export type { CameraMode } from './CameraManager.ts';
 export type GraphicsQuality = 'LOW' | 'MEDIUM' | 'HIGH';
 
 export interface SimulatorTelemetry {
+  speedLimit: number;
+  effort: number;
+  independentBrake: number;
+  horn: boolean;
+  tail: boolean;
+  desk: boolean;
+  sanding: boolean;
+  doorsOpen: boolean;
+  pantographUp: boolean;
   speedKmh: number;
   maxSpeedKmh: number;
   throttleNotch: number;
@@ -127,22 +137,31 @@ export class RailwaySimulator3D {
   private traffic: SimulatedTrafficEngine;
 
   private physicsState: TrainPhysicsState;
-  private controls: TrainControls = {
-    throttleNotch: 0,
-    reverser: 1,
-    serviceBrake: 0,
-    emergencyBrake: false,
-  };
-
-  private cameraMode: CameraMode = 'CHASE';
+  readonly controller = new TrainController();
+  private controls = this.controller.state;
+  readonly cameras: CameraManager;
+  private get cameraMode() { return this.cameras.mode; }
+  private bay: THREE.Group;
+  private tail = true;
+  private doorPose = 0;
+  private collectorPose = 1;
+  private coachPitch: number;
+  private locoLength: number;
+  private horn = false;
+  private lastSignal?: SignalAspect;
+  private paused = false;
+  private deskLight: THREE.Object3D;
   private headlightsOn = true;
   private wipersOn = false;
   private wiperPhase = 0;
 
   private playerLoco: ReturnType<typeof createLocomotiveMesh>;
   private cabRig: DriverCabinRig;
-  private playerCoaches: THREE.Group[] = [];
-  private aiMeshes = new Map<string, { loco: THREE.Group; coaches: THREE.Group[] }>();
+  private playerCoaches: ReturnType<typeof vehicle>[] = [];
+  private aiMeshes = new Map<string, {
+    loco: ReturnType<typeof vehicle>;
+    coaches: ReturnType<typeof vehicle>[];
+  }>();
 
   private trackWindowGroup = new THREE.Group();
   private lastTrackWindowCenter = -99999;
@@ -163,17 +182,21 @@ export class RailwaySimulator3D {
     startDistanceMeters: number,
     quality: GraphicsQuality,
     muted: boolean,
+    coachType: CoachType,
     onTelemetry: (t: SimulatorTelemetry) => void
   ) {
     this.container = container;
     this.route = route;
     this.locoSpec = locoSpec;
+    this.bay = passengerBay(coachType === 'ICF');
+    this.coachPitch = lengthMeters[coachType];
+    this.locoLength = lengthMeters[locoSpec.classCode];
     this.quality = quality;
     this.audio.initialize(muted);
     this.onTelemetry = onTelemetry;
 
     // A full rake must fit on connected track even at the origin.
-    startDistanceMeters = Math.max(route.passingLine ? 760 : locoSpec.coachCount * 24 + 12, startDistanceMeters);
+    startDistanceMeters = Math.max(route.passingLine ? 760 : locoSpec.coachCount * this.coachPitch + 12, startDistanceMeters);
     this.physicsState = createInitialPhysicsState(startDistanceMeters);
     this.pbr = createCorridorPbrMaterials(quality === 'LOW');
 
@@ -257,22 +280,19 @@ export class RailwaySimulator3D {
 
     this.scene.add(this.trackWindowGroup);
 
-    // Player locomotive + 3D Driver Cabin rig + full LHB consist
+    // Player locomotive + 3D Driver Cabin rig + full player consist
     this.playerLoco = createLocomotiveMesh(this.locoSpec);
-    this.cabRig = createDriverCabinRig();
+    this.cabRig = createDriverCabinRig(locoSpec.classCode);
     this.cabRig.group.visible = false;
     this.playerLoco.group.add(this.cabRig.group);
     this.scene.add(this.playerLoco.group);
 
-    const templates = [createLhbCoachMesh('AC'), createLhbCoachMesh('SLEEPER')];
-    const distant = quality === 'HIGH' ? templates :
-      [createLhbCoachMesh('AC', false), createLhbCoachMesh('SLEEPER', false)];
-    const coachCount = this.locoSpec.coachCount;
-    for (let i = 0; i < coachCount; i++) {
-      const coach = (i > 4 ? distant : templates)[i % 2]!.clone();
-      this.scene.add(coach);
+    for (let i = 0; i < this.locoSpec.coachCount; i++) {
+      const coach = vehicle(coachType);
+      this.scene.add(coach.group);
       this.playerCoaches.push(coach);
     }
+    this.playerCoaches.at(-1)!.lights('lampRed',true);
 
     // AI traffic trains using identical detailed rolling stock
     for (const ai of this.traffic.aiTrains) {
@@ -282,15 +302,21 @@ export class RailwaySimulator3D {
       const aiLoco = createLocomotiveMesh(aiSpec);
       aiLoco.headlightBeam.visible = false;
       this.scene.add(aiLoco.group);
-      const coaches: THREE.Group[] = [];
+      const coaches: ReturnType<typeof vehicle>[] = [];
       for (let c = 0; c < Math.round((ai.trainLengthMeters - 21) / 24); c++) {
-        const cm = (quality === 'LOW' && c > 3 ? distant : templates)[c % 2]!.clone();
-        this.scene.add(cm);
+        const cm = vehicle('LHB');
+        this.scene.add(cm.group);
         coaches.push(cm);
       }
-      this.aiMeshes.set(ai.id, { loco: aiLoco.group, coaches });
+      coaches.at(-1)?.lights('lampRed',true);
+      this.aiMeshes.set(ai.id, { loco: aiLoco, coaches });
     }
 
+    this.cameras = new CameraManager(this.camera, this.renderer.domElement);
+    this.deskLight = this.cabRig.group.getObjectByName('deskLight')!;
+    this.scene.add(this.bay);
+    this.bindCabControls();
+    this.setRain(locoSpec.classCode === 'WDP-4D');
     this.rebuildTrackWindow(startDistanceMeters);
     window.addEventListener('resize', this.handleResize);
     this.lastTimeMs = performance.now();
@@ -605,53 +631,114 @@ export class RailwaySimulator3D {
     }
   }
 
-  // Public control API
-  setThrottle(notch: number): void {
-    if (this.controls.emergencyBrake || this.controls.serviceBrake > 0) return;
-    this.controls.throttleNotch = Math.max(0, Math.min(8, Math.round(notch)));
-  }
+  private cabEvents = new AbortController();
+  raining = false;
 
-  adjustThrottle(delta: number): void {
-    this.setThrottle(this.controls.throttleNotch + delta);
-  }
-
-  setServiceBrake(ratio: number): void {
-    this.controls.serviceBrake = ratio < 0.001 ? 0 : Math.min(1, ratio);
-    if (this.controls.serviceBrake > 0.05) {
-      this.controls.throttleNotch = 0;
+  setRain(enabled: boolean) {
+    this.raining = enabled;
+    this.scene.backgroundIntensity = enabled ? 0.47 : 1.35;
+    this.sunLight.intensity = enabled ? 0.75 : 2.4;
+    if (this.scene.fog instanceof THREE.FogExp2) {
+      this.scene.fog.density = enabled ? 0.003 : this.quality === 'LOW' ? 0.0007 : 0.00038;
     }
   }
 
-  adjustServiceBrake(delta: number): void {
-    this.setServiceBrake(this.controls.serviceBrake + delta);
+  private bindCabControls() {
+    const canvas = this.renderer.domElement;
+    const options = { capture: true, signal: this.cabEvents.signal };
+    const ray = new THREE.Raycaster();
+    const hit = (event: MouseEvent) => {
+      if (this.paused || this.cameraMode !== 'CAB') return;
+      const rect = canvas.getBoundingClientRect();
+      ray.setFromCamera(new THREE.Vector2(
+        (event.clientX - rect.left) / rect.width * 2 - 1,
+        1 - (event.clientY - rect.top) / rect.height * 2
+      ), this.camera);
+      for (const [object, name] of this.cabRig.targets) {
+        if (ray.intersectObject(object, true).length) return name;
+      }
+    };
+    const levers = ['Power', 'Train brake', 'Loco brake'];
+    const adjust = (action: string, delta: number) => {
+      if (action === 'Power') {
+        this.feedback(this.controller.power(this.controls.throttleNotch + delta));
+      } else {
+        const key = action === 'Train brake' ? 'serviceBrake' : 'independentBrake';
+        this.controller.brakes.set(key, this.controls[key] + delta * 0.1);
+        this.feedback();
+      }
+    };
+    canvas.addEventListener('wheel', event => {
+      const action = hit(event);
+      if (!action || !levers.includes(action)) return;
+      adjust(action, -Math.sign(event.deltaY));
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, {...options, passive: false});
+    let drag: {action: string; y: number; id: number} | undefined;
+    canvas.addEventListener('pointerdown', event => {
+      const action = hit(event);
+      if (!action || event.button !== 0) return;
+      event.stopImmediatePropagation();
+      if (levers.includes(action)) {
+        canvas.setPointerCapture(event.pointerId);
+        drag = {action, y: event.clientY, id: event.pointerId};
+      } else {
+        this.container.parentElement?.querySelector<HTMLButtonElement>('[data-action="' + action + '"]')?.click();
+      }
+    }, options);
+    canvas.addEventListener('pointermove', event => {
+      if (drag && event.pointerId === drag.id && !this.paused && this.cameraMode === 'CAB') {
+        event.stopImmediatePropagation();
+        const steps = Math.trunc((drag.y - event.clientY) / 14);
+        if (steps) {
+          adjust(drag.action, steps);
+          drag.y -= steps * 14;
+        }
+        return;
+      }
+      const action = hit(event);
+      canvas.style.cursor = action ? levers.includes(action) ? 'ns-resize' : 'pointer' : '';
+      canvas.title = action ? action + (levers.includes(action) ? ' · drag or scroll' : '') : '';
+    }, options);
+    canvas.addEventListener('lostpointercapture', () => { drag = undefined; }, options);
   }
 
-  toggleEmergencyBrake(): void {
-    this.controls.emergencyBrake = !this.controls.emergencyBrake;
-    if (this.controls.emergencyBrake) {
-      this.controls.throttleNotch = 0;
-    }
+  setPaused(value: boolean) {
+    this.paused = value;
+    this.stopHorn();
+    this.cameras.clearKeys();
+    this.audio.pause(value);
+    this.lastTimeMs = performance.now();
   }
 
-  cycleReverser(): void {
-    if (Math.abs(this.physicsState.velocityMs) >= 0.05) return;
-    if (this.controls.reverser === 1) this.controls.reverser = 0;
-    else if (this.controls.reverser === 0) this.controls.reverser = -1;
-    else this.controls.reverser = 1;
+  setMuted(muted: boolean) { this.audio.setMuted(muted); }
+
+  setQuality(quality: GraphicsQuality) {
+    this.quality = quality;
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality === 'HIGH' ? 2 : quality === 'MEDIUM' ? 1.25 : 0.6));
+    this.renderer.shadowMap.enabled = quality === 'HIGH';
+    this.sunLight.castShadow = quality === 'HIGH';
+    this.lastTrackWindowCenter = -Infinity;
   }
 
-  cycleCamera(): void {
-    if (this.cameraMode === 'CAB') this.cameraMode = 'CHASE';
-    else if (this.cameraMode === 'CHASE') this.cameraMode = 'TRACKSIDE';
-    else this.cameraMode = 'CAB';
+  feedback(success = true) {
+    this.audio.feedback(success ? 480 : 180, success ? 0.045 : 0.32);
   }
+
+  changeDirection(neutral = false) {
+    return this.controller.direction.change(this.physicsState.velocityMs, neutral);
+  }
+
+  toggleDoors() { return this.controller.doors(this.physicsState.velocityMs); }
+  toggleTail() { this.tail = !this.tail;
+    this.playerCoaches.at(-1)!.lights('lampRed',this.tail); }
+  toggleDesk() { this.deskLight.visible = !this.deskLight.visible; }
 
   toggleHeadlights(): void {
     this.headlightsOn = !this.headlightsOn;
     this.playerLoco.headlightBeam.visible = this.headlightsOn;
-    for (const b of this.playerLoco.headlightBulbs) {
-      b.visible = this.headlightsOn;
-    }
+    this.playerLoco.lights('lampHead',this.headlightsOn);
   }
 
   toggleWipers(): void {
@@ -659,10 +746,12 @@ export class RailwaySimulator3D {
   }
 
   startHorn(): void {
+    this.horn = true;
     this.audio.startHorn();
   }
 
   stopHorn(): void {
+    this.horn = false;
     this.audio.stopHorn();
   }
 
@@ -670,14 +759,15 @@ export class RailwaySimulator3D {
     if (this.disposed) return;
     this.animFrameId = requestAnimationFrame(this.loop);
 
-    const frameDt = Math.min(0.5, (nowMs - this.lastTimeMs) / 1000);
+    if (this.paused) return;
+    const frameDt = THREE.MathUtils.clamp((nowMs - this.lastTimeMs) / 1000, 0, 0.5);
     this.lastTimeMs = nowMs;
     this.accumulatorSec += frameDt;
 
     while (this.accumulatorSec >= PHYSICS_FIXED_DT_SECONDS) {
       const sample = sampleRouteAtDistance(this.route, this.physicsState.distanceMeters, 0);
       const speed = this.physicsState.velocityMs;
-      const minimum = this.locoSpec.coachCount * 24 + 12;
+      const minimum = this.locoSpec.coachCount * this.coachPitch + 12;
       let limit = this.route.totalLengthMeters - 11;
       for (const ai of this.traffic.aiTrains) {
         if (ai.trackOffsetMeters === 0 && ai.distanceMeters > this.physicsState.distanceMeters) {
@@ -687,12 +777,11 @@ export class RailwaySimulator3D {
       const clearance = speed >= 0 ? limit - this.physicsState.distanceMeters :
         this.physicsState.distanceMeters - minimum;
       if (Math.abs(speed) > 0.05 && clearance <= speed * speed / (2 * this.locoSpec.emergencyBrakeDecelMs2) + 2) {
-        this.controls.emergencyBrake = true;
-        this.controls.throttleNotch = 0;
+        this.controller.brakes.emergency(true);
       }
       this.physicsState = stepTrainPhysics(
         this.physicsState,
-        this.controls,
+        this.doorPose > 0 || this.collectorPose < 1 ? {...this.controls, throttleNotch:0} : this.controls,
         this.locoSpec,
         sample.grade,
         PHYSICS_FIXED_DT_SECONDS
@@ -711,12 +800,30 @@ export class RailwaySimulator3D {
 
     // Place player train & coaches along real track spline
     placeObjectOnTrack(this.playerLoco.group, this.route, this.physicsState.distanceMeters, 0);
+    this.animateVehicle(this.playerLoco, this.physicsState.distanceMeters);
+    const door = Number(this.controls.doorsOpen);
+    const pan = Number(this.controls.pantographUp);
+    if (door !== this.doorPose) {
+      this.doorPose += THREE.MathUtils.clamp(door-this.doorPose,-frameDt,frameDt);
+      for(const coach of this.playerCoaches) coach.pose(this.doorPose);
+    }
+    if (pan !== this.collectorPose) {
+      this.collectorPose += THREE.MathUtils.clamp(pan-this.collectorPose,-frameDt,frameDt);
+      this.playerLoco.pose(this.collectorPose);
+    }
+    this.bay.visible = this.cameraMode === 'PASSENGER';
     for (let i = 0; i < this.playerCoaches.length; i++) {
-      const coach = this.playerCoaches[i]!;
+      const coach = this.playerCoaches[i]!.group;
       coach.visible = this.cameraMode !== 'CAB';
       if (!coach.visible) continue;
-      const coachDist = Math.max(0, this.physicsState.distanceMeters - (22.5 + i * 24.0));
+      const coachDist = Math.max(0, this.physicsState.distanceMeters - (this.locoLength / 2 + (i + 0.5) * this.coachPitch));
       placeObjectOnTrack(coach, this.route, coachDist, 0);
+      this.animateVehicle(this.playerCoaches[i]!,coachDist);
+      if (i === 0 && this.bay.visible) {
+        coach.visible = false;
+        this.bay.position.copy(coach.position);
+        this.bay.quaternion.copy(coach.quaternion);
+      }
     }
 
     // Place AI trains
@@ -724,25 +831,27 @@ export class RailwaySimulator3D {
       const meshSet = this.aiMeshes.get(ai.id);
       if (!meshSet) continue;
       const visible = Math.abs(ai.distanceMeters - this.physicsState.distanceMeters) < (this.quality === 'LOW' ? 850 : 1400);
-      meshSet.loco.visible = visible;
-      meshSet.coaches.forEach(coach => { coach.visible = visible; });
+      meshSet.loco.group.visible = visible;
+      meshSet.coaches.forEach(coach => { coach.group.visible = visible; });
       if (!visible) continue;
       placeObjectOnTrack(
-        meshSet.loco,
+        meshSet.loco.group,
         this.route,
         ai.distanceMeters,
         ai.trackOffsetMeters,
         ai.direction === -1
       );
+      this.animateVehicle(meshSet.loco,ai.distanceMeters,ai.direction,ai.trackOffsetMeters);
       for (let c = 0; c < meshSet.coaches.length; c++) {
-        const offset = (22.5 + c * 24.0) * -ai.direction;
+        const offset = (lengthMeters[ai.locoClass]/2 + (c + 0.5) * lengthMeters.LHB) * -ai.direction;
         placeObjectOnTrack(
-          meshSet.coaches[c]!,
+          meshSet.coaches[c]!.group,
           this.route,
           ai.distanceMeters + offset,
           ai.trackOffsetMeters,
           ai.direction === -1
         );
+        this.animateVehicle(meshSet.coaches[c]!,ai.distanceMeters+offset,ai.direction,ai.trackOffsetMeters);
       }
     }
 
@@ -772,50 +881,27 @@ export class RailwaySimulator3D {
     // Toggle 3D Driver Cabin vs Exterior Locomotive Hull
     const isCab = this.cameraMode === 'CAB';
     this.cabRig.group.visible = isCab;
-    this.playerLoco.exteriorGroup.visible = !isCab;
+    this.playerLoco.model.visible = !isCab;
 
     if (isCab) {
       this.cabRig.updateInstruments({
+        effort: this.physicsState.tractiveEffortKn,
         reverser: this.controls.reverser,
         emergency: this.controls.emergencyBrake,
         speedKmh: Math.abs(this.physicsState.velocityMs) * 3.6,
         throttleNotch: this.controls.throttleNotch,
         serviceBrake: this.controls.serviceBrake,
         brakePipeBar: this.physicsState.brakePipePressureBar,
+        distance: this.physicsState.distanceMeters,
+        independentBrake: this.controls.independentBrake,
+        doors: this.controls.doorsOpen,
+        raining: this.raining,
         wiperPhase: this.wiperPhase,
         wipersOn: this.wipersOn,
       });
 
-      this.playerLoco.group.updateMatrixWorld(true);
-      const eyeWorld = new THREE.Vector3(-0.56, 3.07, -7.93);
-      this.playerLoco.group.localToWorld(eyeWorld);
-      const targetWorld = new THREE.Vector3(-0.35, -13, -85);
-      this.playerLoco.group.localToWorld(targetWorld);
-      this.camera.position.copy(eyeWorld);
-      this.camera.lookAt(targetWorld);
-    } else if (this.cameraMode === 'CHASE') {
-      const camPos = sampleRouteAtDistance(
-        this.route,
-        Math.max(0, this.physicsState.distanceMeters - 32),
-        5.5
-      );
-      this.camera.position.set(camPos.position.x, camPos.position.y + 7.5, camPos.position.z);
-      this.camera.lookAt(
-        pSample.position.x + pSample.tangent.x * 16,
-        pSample.position.y + 2.4,
-        pSample.position.z + pSample.tangent.z * 16
-      );
-    } else {
-      const sidePos = sampleRouteAtDistance(
-        this.route,
-        this.physicsState.distanceMeters + 18,
-        -6.8
-      );
-      this.camera.position.set(sidePos.position.x, sidePos.position.y + 3.0, sidePos.position.z);
-      this.camera.lookAt(pSample.position.x + pSample.tangent.x * 5, 2.65, pSample.position.z + pSample.tangent.z * 5);
     }
-
-
+    this.cameras.update(this.playerLoco.group, this.playerCoaches[0]!.group, frameDt, this.controls.reverser < 0);
     this.renderer.render(this.scene, this.camera);
 
     const nextStation =
@@ -825,7 +911,7 @@ export class RailwaySimulator3D {
         (st) => Math.abs(st.distanceMeters - this.physicsState.distanceMeters) < 110
       )?.stationName ?? null;
 
-    this.audio.updateMotion(this.physicsState.velocityMs, this.controls.throttleNotch,
+    this.audio.updateMotion(this.physicsState.velocityMs, 8 * this.physicsState.tractiveEffortKn / this.locoSpec.maxTractiveEffortKn,
       this.physicsState.distanceMeters, this.physicsState.brakePipePressureBar, isCab, !!atStation);
 
     const myBlock = this.traffic.blockIndexAt(this.physicsState.distanceMeters);
@@ -837,7 +923,18 @@ export class RailwaySimulator3D {
       if (nearestAiDist === null || d < nearestAiDist) nearestAiDist = d;
     }
 
+    if (nearestSig !== this.lastSignal && nearestSig !== 'GREEN') this.audio.feedback(880, 0.5);
+    this.lastSignal = nearestSig;
     this.onTelemetry({
+      speedLimit: nearestSig === 'RED' ? 0 : nearestSig === 'YELLOW' ? 45 : this.locoSpec.maxSpeedKmh,
+      effort: this.physicsState.tractiveEffortKn,
+      independentBrake: this.controls.independentBrake,
+      sanding: this.controls.sanding,
+      doorsOpen: this.controls.doorsOpen,
+      pantographUp: this.controls.pantographUp,
+      tail: this.tail,
+      desk: this.deskLight.visible,
+      horn: this.horn,
       speedKmh: Math.abs(this.physicsState.velocityMs) * 3.6,
       maxSpeedKmh: this.locoSpec.maxSpeedKmh,
       throttleNotch: this.controls.throttleNotch,
@@ -865,6 +962,16 @@ export class RailwaySimulator3D {
     });
   };
 
+  private animateVehicle(stock: ReturnType<typeof vehicle>, distance: number, direction=1, offset=0) {
+    for (const truck of stock.trucks) {
+      const track = sampleRouteAtDistance(this.route, distance + direction * truck.position.x, offset);
+      truck.rotation.y = Math.atan2(-direction*track.tangent.x, -direction*track.tangent.z) - stock.group.rotation.y;
+      for (const axle of truck.children) {
+        if (axle.name === 'axle') axle.rotation.z = -direction * distance / truck.position.y;
+      }
+    }
+  }
+
   private releaseMeshes(root: THREE.Object3D, keepPbr = false) {
     const shared = new Set<THREE.Material>(Object.values(this.pbr));
     const materials = new Set<THREE.Material>();
@@ -887,6 +994,8 @@ export class RailwaySimulator3D {
     this.disposed = true;
     cancelAnimationFrame(this.animFrameId);
     window.removeEventListener('resize', this.handleResize);
+    this.cabEvents.abort();
+    this.cameras.dispose();
     this.audio.dispose();
     if (this.pmremRT) {
       this.pmremRT.dispose();

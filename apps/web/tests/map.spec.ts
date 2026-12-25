@@ -1,8 +1,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'node:path';
 
-const ARTIFACT_DIR =
-  process.env.ARTIFACT_DIR ?? 'test-results/screenshots';
+const ARTIFACT_DIR = process.env.ARTIFACT_DIR ?? 'test-results/screenshots';
 
 test('Full E2E: Menu -> Railway Map -> Train Selection -> Journey Preview -> 3D Driving Simulator', async ({
   page,
@@ -16,6 +15,7 @@ test('Full E2E: Menu -> Railway Map -> Train Selection -> Journey Preview -> 3D 
     }
   });
   page.on('pageerror', (err) => {
+    console.error(err);
     pageErrors.push(err.message);
   });
 
@@ -77,7 +77,7 @@ test('Full E2E: Menu -> Railway Map -> Train Selection -> Journey Preview -> 3D 
   expect(simBox).not.toBeNull();
   expect(simBox!.width).toBeGreaterThan(800);
 
-  await expect(page.locator('#hud-ai-count')).toHaveText('3');
+  await expect(page.locator('#hud-ai-count')).toHaveText('3', { timeout: 20000 });
 
   // Apply throttle notch 6 using keyboard and verify train accelerates along track
   for (let i = 0; i < 6; i++) {
@@ -93,13 +93,26 @@ test('Full E2E: Menu -> Railway Map -> Train Selection -> Journey Preview -> 3D 
   await page.screenshot({ path: path.join(ARTIFACT_DIR, 'overhaul-chase.png') });
 
   // Switch to TRACKSIDE view and capture screenshot
-  await page.click('#ctrl-cam'); // CHASE -> TRACKSIDE
+  await page.keyboard.press('4');
   await expect(page.locator('#ctrl-cam')).toContainText('TRACKSIDE');
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(ARTIFACT_DIR, 'overhaul-trackside.png') });
 
+  for (const [key, mode] of [
+    ['3', 'FRONT'],
+    ['5', 'SIDE'],
+    ['6', 'AERIAL'],
+    ['7', 'FREE'],
+    ['8', 'PASSENGER'],
+  ]) {
+    await page.keyboard.press(key);
+    await expect(page.locator('#ctrl-cam')).toContainText(mode, { timeout: 15000 });
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, mode + '.png') });
+  }
+
   // Switch to CAB view and capture screenshot
-  await page.click('#ctrl-cam'); // TRACKSIDE -> CAB
+  await page.keyboard.press('1');
   await expect(page.locator('#ctrl-cam')).toContainText('CAB');
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(ARTIFACT_DIR, 'overhaul-cab.png') });
@@ -111,15 +124,24 @@ test('Full E2E: Menu -> Railway Map -> Train Selection -> Journey Preview -> 3D 
       await new Promise(requestAnimationFrame);
       frames++;
     } while (performance.now() - start < 5000);
-    return frames * 1000 / (performance.now() - start);
+    return (frames * 1000) / (performance.now() - start);
   });
   console.log('Cab browser animation frames/sec', fps);
+  await page.click('#rain');
+  await expect(page.locator('#rain')).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Shift+v');
+  await expect(page.locator('#ctrl-wipers')).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('m');
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: path.join(ARTIFACT_DIR, 'cab-wet.png') });
+  await page.keyboard.press('m');
+  await page.click('#show-desk');
   // Test Service Brake
   await page.click('#ctrl-brk-up');
   await page.click('#ctrl-brk-up');
 
   await expect(page.locator('#ctrl-brk-up')).toContainText('50%');
-  await expect(page.locator('#hud-speed')).toHaveText('0.0', {timeout: 90000});
+  await expect(page.locator('#hud-speed')).toHaveText('0.0', { timeout: 90000 });
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });

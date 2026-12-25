@@ -558,3 +558,202 @@ body,
   .hud-panel { padding: 6px 10px; }
   .cab-pill { gap: 6px; font-size: 11px; }
 }
+
+.view-strip {
+  position: fixed;
+  left: 14px;
+  top: 60px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: calc(100vw - 28px);
+  gap: 3px;
+  padding: 5px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: #091422eb;
+  pointer-events: auto;
+  font-size: 12px;
+}
+.view-strip .cab-btn { font-size: 11px; padding: 6px 9px; }
+.view-strip b { color: #ffbb66; margin-right: 4px; }
+.view-strip .active, .switches .active { color: #78ecde; border-color: #47c4b2; background: #11433f; }
+.switches .danger.active { background: #b52c26; color: white; }
+.desk { flex-direction: column; align-items: stretch; gap: 8px; max-width: 830px; }
+.switches, .bindings div { display: grid; gap: 4px; grid-template-columns: repeat(8,1fr); }
+.switches .cab-btn { padding: 6px 4px; font-size: 11px; }
+.handles { display: flex; gap: 16px; }
+.handles label { flex: 1; font-size: 12px; }
+.handles output, .pause-menu output { color: #ffbb66; font-variant-numeric: tabular-nums; float: right; }
+.handles input { width: 100%; display: block; margin-top: 5px; accent-color: #ffb04f; }
+.handles label:first-child input { accent-color: #41cabe; }
+#warning {
+  position: fixed;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #762917ec;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 6px;
+}
+#warning:empty, .restore, .minimal :is(.cab-topbar,.hud-panel,.view-strip,#journey-progress,#warning) { display: none; }
+.minimal .restore { display: block; pointer-events: auto; opacity: .65; }
+.pause-menu {
+  color: white;
+  margin: auto;
+  width: min(580px,94vw);
+  max-height: 85vh;
+  background: #101c2e;
+  border: 1px solid #526177;
+  border-radius: 16px;
+  padding: 24px;
+}
+.pause-menu::backdrop { background: #030911ac; }
+.pause-menu label { display: grid; grid-template-columns: 1fr 2fr 50px; gap: 8px; margin: 12px 0; font-size: 13px; }
+.pause-menu h3, .bindings summary { margin: 20px 0 10px; font-size: 15px; }
+.pause-menu input { accent-color: #ffb04f; }
+.bindings summary { cursor: pointer; color: #ffbb66; }
+.bindings p { font-size: 12px; margin: 10px 0; }
+.bindings div { grid-template-columns: repeat(3,1fr); margin-bottom: 8px; }
+@media (max-width: 1150px) {
+  .view-strip { top: 58px; }
+  .cab-pill .badge-sim, #traffic-gap { display:none; }
+  .desk { width: 100%; }
+}
+
+/* Use the home screen's amber and ink palette throughout journey setup. */
+.screen-shell:not(.home) {
+  --accent-rail: #ffc06e;
+  --text-muted: #b0bfca;
+  background: linear-gradient(110deg,#071522fc,#071522d9),url('/textures/howrah.jpg') center / cover;
+}
+.screen-shell:not(.home) .menu-card {
+  background: #0b1b29f7;
+  margin-block: auto;
+  line-height: 1.45;
+}
+.menu-card h2 { letter-spacing: -.025em; }
+.menu-card h2 + p { max-width: 68ch; line-height: 1.6; }
+.menu-card label { font-size: 13px; font-weight: 600; }
+.menu-card select, .pause-menu select {
+  display: block;
+  background: #122939;
+  color: #eff5fa;
+  padding: 10px;
+  margin: 6px 0 14px;
+  border: 1px solid #385061;
+  border-radius: 7px;
+}
+.menu-card select { width: 100%; }
+.menu-card .primary-btn, .pause-menu .primary-btn {
+  background: #ffb453;
+  border-color: #ffbd65;
+  color: #101e2b;
+  font-weight: 750;
+}
+.service-card {
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: #102333;
+  transition: background .16s, border-color .16s;
+}
+.service-card:hover { background: #173349; border-color: #7a95a8; }
+.service-card.selected { background: linear-gradient(130deg,#28323a,#142838); }
+.service-card > :last-child { margin-top: auto; }
+button:focus-visible, select:focus-visible { outline: 2px solid #ffc16a; outline-offset: 2px; }
+.cab-pill, .hud-panel, .view-strip {
+  background: #081622eb;
+  border-color: #bfddf433;
+  box-shadow: 0 4px 16px #05132236;
+  font-variant-numeric: tabular-nums;
+}
+.cab-btn { transition: background .14s, border-color .14s; }
+.cab-btn:hover { background: #284253; border-color: #9dbbcf; }
+.view-strip .cab-btn { text-transform: capitalize; font-weight: 600; }
+.view-strip .active, #rain[aria-pressed=true] {
+  background: #ffb453;
+  border-color: #ffcb88;
+  color: #081622;
+}
+.view-strip .active b { color: inherit; }
+.cab-tools { display: none; }
+.in-cab .hud-panel:first-child, .in-cab:not(.desk-open) .desk { display: none; }
+.in-cab:not(.minimal) .cab-tools {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+.in-cab .cab-tools .cab-btn { background-color: #081622ed; padding: 9px 13px; }
+.in-cab .cab-hud { justify-content: flex-end; }
+.in-cab .desk { order: -1; }
+#ctrl-ebrake { color: #ffbdb2; border-color: #ac5347; }
+#ctrl-ebrake.active { color: white; }
+@media(max-width: 1150px) {
+  .in-cab .cab-hud { align-items: flex-end; }
+  .cab-pill { flex-wrap: wrap; }
+}
+
+/* Keep the windscreen clear, including split-screen and compact windows. */
+.cab-topbar {
+  top: 9px;
+  left: 10px;
+  right: 10px;
+  padding: 5px 7px 5px 13px;
+  border: 1px solid #d1e0f02e;
+  border-radius: 10px;
+  background: linear-gradient(100deg,#071525ed,#0a1723df);
+  box-shadow: 0 4px 16px #08111a30;
+  gap: 10px;
+}
+.cab-topbar .cab-pill {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  padding: 0;
+  border: none;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  font-size: 12px;
+  gap: 10px;
+}
+.cab-pill:first-child > strong { color: #ffbe67; }
+.cab-pill:last-child { min-width: 0; }
+.cab-pill:last-child > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+#views { background: #ffb654; color: #101b27; min-width: 76px; }
+#views:hover { background: #ffd081; }
+#views, #pause, #btn-sim-exit { font-size: 12px; padding: 6px 10px; }
+.view-strip {
+  display: none;
+  left: auto;
+  right: 10px;
+  width: min(385px,94vw);
+  padding: 9px;
+  grid-template-columns: repeat(2,1fr);
+  gap: 6px;
+}
+.choose-view:not(.minimal) .view-strip { display: grid; }
+.view-strip .cab-btn { text-align: left; padding: 10px 12px; }
+#flight { grid-column: 1/-1; line-height: 1.5; }
+#warning { top: auto; bottom: 22%; border: 1px solid #ffcab65c; }
+.cab-tools .cab-btn { border-radius: 8px; font-size: 12px; }
+@media(max-width: 1250px) {
+  .cab-pill .badge-sim, #traffic-gap { display:none; }
+}
+@media(max-width: 980px) {
+  .cab-topbar .cab-pill { font-size: 11px; gap: 7px; }
+  .cab-pill span:has(#hud-ai-count), #btn-sim-exit { display: none; }
+  .cab-topbar { padding-left: 9px; }
+}
+@media(max-width: 760px) {
+  .cab-pill:first-child span, #hud-current-st, #hud-sig-text { display: none; }
+  .cab-topbar .cab-pill { font-size: 10px; gap: 6px; }
+  .cab-topbar { left: 5px; right: 5px; }
+  #views, #pause { padding: 6px; min-width: auto; }
+  .switches { grid-template-columns: repeat(4,1fr); }
+}
+@media(max-width: 540px) {
+  .cab-topbar .cab-pill:first-child, #hud-limit { display:none; }
+  .cab-pill:last-child { width:100%; justify-content: space-between; }
+}

@@ -1,3 +1,4 @@
+import type { CoachType } from '../sim/rollingStock.ts';
 import { createStore } from 'zustand/vanilla';
 import type { StationFeatureLike, TrackFeatureLike } from '@railquest/railway-core';
 import type { CorridorRoute } from '@railquest/track-engine';
@@ -32,6 +33,8 @@ export interface AppState {
   provenance: CorridorProvenance | null;
   route: CorridorRoute | null;
 
+  coachType: CoachType;
+  setCoachType: (type: CoachType) => void;
   selectedCategory: ServiceCategory | 'ALL';
   selectedService: SimulatedTrainService;
   selectedLoco: LocomotiveSimSpec;
@@ -66,6 +69,8 @@ export const appStore = createStore<AppState>((set) => ({
   provenance: null,
   route: null,
 
+  coachType: 'LHB',
+  setCoachType: coachType => set({coachType}),
   selectedCategory: 'ALL',
   selectedService: SIMULATED_CORRIDOR_SERVICES[0]!,
   selectedLoco: SIMULATION_LOCOMOTIVES[0]!,
