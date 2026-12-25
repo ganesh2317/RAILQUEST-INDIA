@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "corridor": "Bengaluru–Hubballi (South Western Railway)",
+  "retrievalDate": "2026-12-22T19:18:28.672Z",
+  "sourceVerification": {
+    "officialTopologySource": {
+      "sourceId": "SWR_SYSTEM_MAP_2026",
+      "documentRef": "FILE No SWR/W.571/SYSTEM MAP/2026, PCEO DRG. NO. SM/2026 (AS ON 01-04-2026)",
+      "verificationStatus": "VERIFIED_OFFICIAL",
+      "isAuthoritative": true,
+      "isLicensed": true,
+      "isCurrent": true
+    },
+    "geometrySource": {
+      "sourceId": "OSM",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "verificationStatus": "VERIFIED_OPEN_DATA",
+      "isAuthoritative": true,
+      "isLicensed": true,
+      "retrievalDate": "2026-12-22T19:18:28.672Z"
+    }
+  },
+  "geometryVerification": {
+    "totalConnectedTrackWays": 833,
+    "filteredDisconnectedWays": 1,
+    "totalStations": 148,
+    "totalJunctions": 9,
+    "note": "Geometry connectivity validated by graph traversal from SBC & UBL anchors. Valid GeoJSON does not promote OSM records to INDEPENDENTLY_VERIFIED without per-segment field/official cross-check."
+  },
+  "files": {
+    "tracks.geojson": {
+      "sha256": "6bcfbb3b5b1c4843e18f85a6d9c4b62f2bdba83fa3e1cf2087112b7b53406984",
+      "features": 833
+    },
+    "stations.geojson": {
+      "sha256": "8c472266229c818970fb6cc2bfe0f29561756c4505c76aa1e9b67d043ec867cb",
+      "features": 148
+    },
+    "junctions.geojson": {
+      "sha256": "e994419362ccdb13ae979313a8e01a14ca8df8a04b089274989272b962e89e83",
+      "features": 9
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5918938,
+          13.1050067
+        ]
+      },
+      "properties": {
+        "osmId": "node/338274462",
+        "stationCode": "YNK",
+        "stationName": "Yelahanka Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6517139,
+          12.9912092
+        ]
+      },
+      "properties": {
+        "osmId": "node/1177155562",
+        "stationCode": "BYPL",
+        "stationName": "Baiyyappanahalli Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5507701,
+          13.0237734
+        ]
+      },
+      "properties": {
+        "osmId": "node/2967308931",
+        "stationCode": "YPR",
+        "stationName": "Yesvantpur Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.253199,
+          13.3137821
+        ]
+      },
+      "properties": {
+        "osmId": "node/1153239883",
+        "stationCode": "ASK",
+        "stationName": "Arsikere Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.0087022,
+          13.5502511
+        ]
+      },
+      "properties": {
+        "osmId": "node/1172868014",
+        "stationCode": "DRU",
+        "stationName": "Kadur Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.973015,
+          13.5932294
+        ]
+      },
+      "properties": {
+        "osmId": "node/1923477242",
+        "stationCode": "RRB",
+        "stationName": "Birur Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1398932,
+          14.1238212
+        ]
+      },
+      "properties": {
+        "osmId": "node/718549537",
+        "stationCode": "JRU",
+        "stationName": "Chikjajur Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.8521246,
+          14.4989804
+        ]
+      },
+      "properties": {
+        "osmId": "node/3198271987",
+        "stationCode": "AVC",
+        "stationName": "Amaravathi Colony Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1173868,
+          13.0033872
+        ]
+      },
+      "properties": {
+        "osmId": "node/3470859796",
+        "stationCode": "HAS",
+        "stationName": "Hassan Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "RAILQUEST INDIA — Bengaluru to Hubballi",
+  "lastUpdated": "2026-12-23",
+  "sources": [
+    {
+      "id": "SWR_SYSTEM_MAP_2026",
+      "name": "South Western Railway 2026 System Map",
+      "url": "https://swr.indianrailways.gov.in/swr-view/HQ/Head%20Quarter/1783491564202-FINAL%202026%20A1%20SYSTEM%20MAP.pdf",
+      "category": "OFFICIAL_RAILWAY_MAP",
+      "authorizedForIngestion": true,
+      "defaultVerificationStatus": "VERIFIED_OFFICIAL",
+      "licenseOrPermission": "Official Indian Railways / SWR public publication (factual reference with attribution)",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "retrievalDate": null,
+      "notes": "Retrieval pending Phase 1"
+    },
+    {
+      "id": "SWR_WEBSITE",
+      "name": "South Western Railway Official Website",
+      "url": "https://swr.indianrailways.gov.in/",
+      "category": "OFFICIAL_PORTAL",
+      "authorizedForIngestion": true,
+      "defaultVerificationStatus": "VERIFIED_OFFICIAL",
+      "licenseOrPermission": "Official Indian Railways / SWR public portal (factual reference with attribution)",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "retrievalDate": null,
+      "notes": "Retrieval pending Phase 1"
+    },
+    {
+      "id": "IR_TAG_2026",
+      "name": "Indian Railways Trains at a Glance 2026",
+      "url": "https://rb.indianrailways.gov.in/show-directorate/preview/228",
+      "category": "OFFICIAL_TIMETABLE",
+      "authorizedForIngestion": true,
+      "defaultVerificationStatus": "VERIFIED_OFFICIAL",
+      "licenseOrPermission": "Official Indian Railways publication (factual timetable reference with attribution)",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "retrievalDate": null,
+      "notes": "Retrieval pending Phase 3"
+    },
+    {
+      "id": "SWR_PTT_22",
+      "name": "SWR Public Time Table–22",
+      "url": "https://swr.indianrailways.gov.in/documents/press-release/preview/1305",
+      "category": "OFFICIAL_TIMETABLE",
+      "authorizedForIngestion": true,
+      "defaultVerificationStatus": "VERIFIED_OFFICIAL",
+      "licenseOrPermission": "Official South Western Railway publication (factual timetable reference with attribution)",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "retrievalDate": null,
+      "notes": "Retrieval pending Phase 3"
+    },
+    {
+      "id": "IR_NTES",
+      "name": "National Train Enquiry System (NTES)",
+      "url": "https://enquiry.indianrail.gov.in/",
+      "category": "OFFICIAL_TIMETABLE_PORTAL",
+      "authorizedForIngestion": true,
+      "defaultVerificationStatus": "VERIFIED_OFFICIAL",
+      "licenseOrPermission": "Official Indian Railways / CRIS enquiry portal (manual/authorized verification only; no automated scraping)",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "retrievalDate": null,
+      "notes": "Used for cross-checking in Phase 3"
+    },
+    {
+      "id": "OSM",
+      "name": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/",
+      "category": "OPEN_GIS",
+      "authorizedForIngestion": true,
+      "defaultVerificationStatus": "VERIFIED_OPEN_DATA",
+      "licenseOrPermission": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "retrievalDate": null,
+      "notes": "Primary track alignment & station coordinate source for Phase 1"
+    },
+    {
+      "id": "ORM",
+      "name": "OpenRailwayMap",
+      "url": "https://www.openrailwaymap.org/",
+      "category": "OPEN_RAILWAY_GIS",
+      "authorizedForIngestion": true,
+      "defaultVerificationStatus": "VERIFIED_OPEN_DATA",
+      "licenseOrPermission": "ODbL 1.0 (OSM railway tags); respect tile usage policy",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "retrievalDate": null,
+      "notes": "Reference for railway tagging (gauge, electrification, maxspeed) in Phase 1"
+    },
+    {
+      "id": "TRAINRADAR",
+      "name": "TrainRadar",
+      "url": "https://trainradar.co.in/",
+      "category": "PRODUCT_REFERENCE_ONLY",
+      "authorizedForIngestion": false,
+      "defaultVerificationStatus": "UNVERIFIED",
+      "licenseOrPermission": "PROPRIETARY — NOT AUTHORIZED FOR DATA OR TILE REUSE",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "retrievalDate": null,
+      "notes": "UX/product reference only. Do not scrape or reuse data/tiles."
+    }
+  ]
+}

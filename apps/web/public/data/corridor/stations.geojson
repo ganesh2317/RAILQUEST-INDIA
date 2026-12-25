@@ -1,0 +1,3113 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5980003,
+          12.9936865
+        ]
+      },
+      "properties": {
+        "osmId": "node/246397026",
+        "stationCode": "BNC",
+        "stationName": "Bangalore Cantonment",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6182192,
+          13.0012534
+        ]
+      },
+      "properties": {
+        "osmId": "node/253454039",
+        "stationCode": "BNCE",
+        "stationName": "Bengaluru East",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.707137,
+          12.9385595
+        ]
+      },
+      "properties": {
+        "osmId": "node/253514986",
+        "stationCode": "BLRR",
+        "stationName": "Belandur Road",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5212118,
+          12.9413253
+        ]
+      },
+      "properties": {
+        "osmId": "node/308062851",
+        "stationCode": "NYH",
+        "stationName": "Nayandahalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5056373,
+          13.0746787
+        ]
+      },
+      "properties": {
+        "osmId": "node/308073351",
+        "stationCode": "BAW",
+        "stationName": "Chikkabanavara",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5918938,
+          13.1050067
+        ]
+      },
+      "properties": {
+        "osmId": "node/338274462",
+        "stationCode": "YNK",
+        "stationName": "Yelahanka Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6281321,
+          13.0058357
+        ]
+      },
+      "properties": {
+        "osmId": "node/443807288",
+        "stationCode": "BAND",
+        "stationName": "Banaswadi",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6628136,
+          13.0118566
+        ]
+      },
+      "properties": {
+        "osmId": "node/443811552",
+        "stationCode": "CSDR",
+        "stationName": "Channasandra",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6517139,
+          12.9912092
+        ]
+      },
+      "properties": {
+        "osmId": "node/1177155562",
+        "stationCode": "BYPL",
+        "stationName": "Baiyyappanahalli Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5630839,
+          13.04347
+        ]
+      },
+      "properties": {
+        "osmId": "node/1463736886",
+        "stationCode": "LOGH",
+        "stationName": "Lottegollahalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.4898281,
+          13.0913516
+        ]
+      },
+      "properties": {
+        "osmId": "node/2289153675",
+        "stationCode": "SDVL",
+        "stationName": "Soladevanahalli",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5758363,
+          13.0630644
+        ]
+      },
+      "properties": {
+        "osmId": "node/2340693280",
+        "stationCode": "KDGH",
+        "stationName": "Kodigehalli",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5695603,
+          12.9781739
+        ]
+      },
+      "properties": {
+        "osmId": "node/2669084978",
+        "stationCode": "SBC",
+        "stationName": "Krantivira Sangolli Rayanna (Bengaluru)",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5507701,
+          13.0237734
+        ]
+      },
+      "properties": {
+        "osmId": "node/2967308931",
+        "stationCode": "YPR",
+        "stationName": "Yesvantpur Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5862489,
+          13.0425476
+        ]
+      },
+      "properties": {
+        "osmId": "node/2967312447",
+        "stationCode": "HEB",
+        "stationName": "Hebbal",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.563476,
+          13.0006306
+        ]
+      },
+      "properties": {
+        "osmId": "node/4108417932",
+        "stationCode": "MWM",
+        "stationName": "Malleswaram",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.7192796,
+          12.9959233
+        ]
+      },
+      "properties": {
+        "osmId": "node/4639561294",
+        "stationCode": "HDIH",
+        "stationName": "Hoodi",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5109716,
+          12.9350669
+        ]
+      },
+      "properties": {
+        "osmId": "node/5109209996",
+        "stationCode": "GNB",
+        "stationName": "Jnanabharati",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.7155586,
+          12.977594
+        ]
+      },
+      "properties": {
+        "osmId": "node/5760197755",
+        "stationCode": null,
+        "stationName": "Kundalahalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.7087854,
+          12.9808558
+        ]
+      },
+      "properties": {
+        "osmId": "node/5760197757",
+        "stationCode": null,
+        "stationName": "Seetharampalya",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.711326,
+          12.9888029
+        ]
+      },
+      "properties": {
+        "osmId": "node/5760197761",
+        "stationCode": null,
+        "stationName": "Hoodi",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.7036768,
+          12.9934505
+        ]
+      },
+      "properties": {
+        "osmId": "node/5760197762",
+        "stationCode": null,
+        "stationName": "Garudacharpalya",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6927176,
+          12.9965445
+        ]
+      },
+      "properties": {
+        "osmId": "node/5760197764",
+        "stationCode": null,
+        "stationName": "Singayyanapalya",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6776703,
+          12.9999024
+        ]
+      },
+      "properties": {
+        "osmId": "node/5760197765",
+        "stationCode": null,
+        "stationName": "Krishnarajapura",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6684619,
+          12.9965158
+        ]
+      },
+      "properties": {
+        "osmId": "node/5760197766",
+        "stationCode": null,
+        "stationName": "Benniganahalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5197351,
+          13.0394104
+        ]
+      },
+      "properties": {
+        "osmId": "node/5960788725",
+        "stationCode": null,
+        "stationName": "Jalahalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5631963,
+          12.9965253
+        ]
+      },
+      "properties": {
+        "osmId": "node/5960788726",
+        "stationCode": null,
+        "stationName": "Srirampura",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6523612,
+          12.9907594
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857549",
+        "stationCode": "BYPH",
+        "stationName": "Baiyappanahalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.644897,
+          12.9859306
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857550",
+        "stationCode": null,
+        "stationName": "Swami Vivekananda Road",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6386612,
+          12.9783325
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857551",
+        "stationCode": "IDN",
+        "stationName": "Indiranagar",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5975756,
+          12.9809575
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857555",
+        "stationCode": null,
+        "stationName": "Cubbon Park",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5916385,
+          12.9787419
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857556",
+        "stationCode": "VDSA",
+        "stationName": "Dr. B. R. Ambedkar Station, Vidhana Soudha",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.58422,
+          12.9745197
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857557",
+        "stationCode": null,
+        "stationName": "Sir M. Visvesvaraya Stn., Central College",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5728757,
+          12.9757079
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857558",
+        "stationCode": null,
+        "stationName": "Nadaprabhu Kempegowda Station, Majestic",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5653767,
+          12.9758768
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857559",
+        "stationCode": "SRCS",
+        "stationName": "Krantivira Sangolli Rayanna Railway Station",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5553523,
+          12.975632
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857560",
+        "stationCode": null,
+        "stationName": "Magadi Road",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5456215,
+          12.9742933
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857561",
+        "stationCode": null,
+        "stationName": "Sri Balagangadharanatha Swamiji Station, Hosahalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5374044,
+          12.9709559
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857562",
+        "stationCode": null,
+        "stationName": "Vijayanagar",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5335788,
+          12.9618931
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857563",
+        "stationCode": null,
+        "stationName": "Attiguppe",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5370122,
+          12.9520578
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857564",
+        "stationCode": null,
+        "stationName": "Deepanjali Nagar",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5301588,
+          12.9467183
+        ]
+      },
+      "properties": {
+        "osmId": "node/6400857565",
+        "stationCode": null,
+        "stationName": "Mysore Road",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5707293,
+          12.9904629
+        ]
+      },
+      "properties": {
+        "osmId": "node/6410706688",
+        "stationCode": "SPGD",
+        "stationName": "Mantri Square Sampige Road",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5568986,
+          12.9985297
+        ]
+      },
+      "properties": {
+        "osmId": "node/6410706689",
+        "stationCode": null,
+        "stationName": "Mahakavi Kuvempu Road",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5496568,
+          13.0005247
+        ]
+      },
+      "properties": {
+        "osmId": "node/6410706690",
+        "stationCode": "RJNR",
+        "stationName": "Rajajinagar",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5488066,
+          13.0080475
+        ]
+      },
+      "properties": {
+        "osmId": "node/6410706691",
+        "stationCode": "MHLI",
+        "stationName": "Mahalakshmi",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5539839,
+          13.0146544
+        ]
+      },
+      "properties": {
+        "osmId": "node/6410706692",
+        "stationCode": null,
+        "stationName": "Sandal Soap Factory",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.533201,
+          13.0330189
+        ]
+      },
+      "properties": {
+        "osmId": "node/6410706695",
+        "stationCode": null,
+        "stationName": "Peenya",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5254924,
+          13.0363176
+        ]
+      },
+      "properties": {
+        "osmId": "node/6410706696",
+        "stationCode": "PYID",
+        "stationName": "Peenya Industry",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5746578,
+          12.9608788
+        ]
+      },
+      "properties": {
+        "osmId": "node/6432710300",
+        "stationCode": null,
+        "stationName": "Krishna Rajendra Market",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5745566,
+          12.9668974
+        ]
+      },
+      "properties": {
+        "osmId": "node/6432710301",
+        "stationCode": null,
+        "stationName": "Chickpete",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.512177,
+          12.93542
+        ]
+      },
+      "properties": {
+        "osmId": "node/9049846515",
+        "stationCode": null,
+        "stationName": "Jnanabharathi",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5251166,
+          12.9416715
+        ]
+      },
+      "properties": {
+        "osmId": "node/9050797592",
+        "stationCode": null,
+        "stationName": "Pantharapalya - Nayandahalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5196788,
+          12.9365996
+        ]
+      },
+      "properties": {
+        "osmId": "node/9051410519",
+        "stationCode": null,
+        "stationName": "Rajarajeshwari Nagar",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5498751,
+          13.0232678
+        ]
+      },
+      "properties": {
+        "osmId": "node/11941186869",
+        "stationCode": null,
+        "stationName": "Yeshwantpur",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6411538,
+          12.999655
+        ]
+      },
+      "properties": {
+        "osmId": "node/12514337068",
+        "stationCode": "SMVB",
+        "stationName": "Sir M Visvesvaraya Terminal",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6754561,
+          13.0005461
+        ]
+      },
+      "properties": {
+        "osmId": "node/13326713957",
+        "stationCode": "KJM",
+        "stationName": "Krishnarajapuram",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.1887827,
+          13.2806649
+        ]
+      },
+      "properties": {
+        "osmId": "node/389475413",
+        "stationCode": "HHL",
+        "stationName": "Hirehalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.147748,
+          13.3156102
+        ]
+      },
+      "properties": {
+        "osmId": "node/389475419",
+        "stationCode": "KIAT",
+        "stationName": "Kyatsandra",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5505054,
+          13.2796882
+        ]
+      },
+      "properties": {
+        "osmId": "node/841763375",
+        "stationCode": "DBU",
+        "stationName": "Dodballapur",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.101958,
+          13.333899
+        ]
+      },
+      "properties": {
+        "osmId": "node/853131485",
+        "stationCode": "TK",
+        "stationName": "Tumakuru",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.3925031,
+          13.1121865
+        ]
+      },
+      "properties": {
+        "osmId": "node/2034603706",
+        "stationCode": "NMGA",
+        "stationName": "Nelamangala",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.2944316,
+          13.2428587
+        ]
+      },
+      "properties": {
+        "osmId": "node/3751576373",
+        "stationCode": "MDLL",
+        "stationName": "Muddalinganahalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.2586709,
+          13.0698018
+        ]
+      },
+      "properties": {
+        "osmId": "node/4757898320",
+        "stationCode": "SOLR",
+        "stationName": "Solur",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5655922,
+          13.1746304
+        ]
+      },
+      "properties": {
+        "osmId": "node/5303386567",
+        "stationCode": "RNN",
+        "stationName": "Rajanukunte",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5411191,
+          13.3460589
+        ]
+      },
+      "properties": {
+        "osmId": "node/5303386568",
+        "stationCode": "ORH",
+        "stationName": "Oddarahalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.4173425,
+          13.1458556
+        ]
+      },
+      "properties": {
+        "osmId": "node/6087642665",
+        "stationCode": "GHL",
+        "stationName": "Gollahalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.3827897,
+          13.1939766
+        ]
+      },
+      "properties": {
+        "osmId": "node/6087642674",
+        "stationCode": "BNKH",
+        "stationName": "Bhairanayakanahalli",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.3518686,
+          13.2166956
+        ]
+      },
+      "properties": {
+        "osmId": "node/6087642801",
+        "stationCode": "DBL",
+        "stationName": "Doddabele",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.2729459,
+          13.2446998
+        ]
+      },
+      "properties": {
+        "osmId": "node/6087642829",
+        "stationCode": "NDV",
+        "stationName": "Nidvanda",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.2489154,
+          13.2328388
+        ]
+      },
+      "properties": {
+        "osmId": "node/6087895168",
+        "stationCode": "DBS",
+        "stationName": "Dobaspet",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.051143,
+          13.3415237
+        ]
+      },
+      "properties": {
+        "osmId": "node/6088420297",
+        "stationCode": "HEI",
+        "stationName": "Heggere",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.1187579,
+          13.0551506
+        ]
+      },
+      "properties": {
+        "osmId": "node/6118957143",
+        "stationCode": "TASA",
+        "stationName": "Tippasandra",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9387568,
+          13.3214083
+        ]
+      },
+      "properties": {
+        "osmId": "node/794150286",
+        "stationCode": "GBB",
+        "stationName": "Gubbi railway",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.015439,
+          13.3349714
+        ]
+      },
+      "properties": {
+        "osmId": "node/853082530",
+        "stationCode": "MLSA",
+        "stationName": "Mallasandra",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.253199,
+          13.3137821
+        ]
+      },
+      "properties": {
+        "osmId": "node/1153239883",
+        "stationCode": "ASK",
+        "stationName": "Arsikere Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4551089,
+          13.2611567
+        ]
+      },
+      "properties": {
+        "osmId": "node/1465587039",
+        "stationCode": "SSNH",
+        "stationName": "Sree Sharada Nagar",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4756333,
+          13.2557594
+        ]
+      },
+      "properties": {
+        "osmId": "node/1636610854",
+        "stationCode": "TTR",
+        "stationName": "Tiptur",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.6606063,
+          13.2655514
+        ]
+      },
+      "properties": {
+        "osmId": "node/1801510237",
+        "stationCode": "BSN",
+        "stationName": "Banasandra",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.7120658,
+          13.2649378
+        ]
+      },
+      "properties": {
+        "osmId": "node/1801510305",
+        "stationCode": "AMSA",
+        "stationName": "Ammasandra",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.5723116,
+          13.2671928
+        ]
+      },
+      "properties": {
+        "osmId": "node/1814580873",
+        "stationCode": "RDI",
+        "stationName": "Kardi",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.5246534,
+          13.2666425
+        ]
+      },
+      "properties": {
+        "osmId": "node/1814581414",
+        "stationCode": "BNK",
+        "stationName": "Banashankari",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.762269,
+          13.2709635
+        ]
+      },
+      "properties": {
+        "osmId": "node/1818646444",
+        "stationCode": "SPGR",
+        "stationName": "Sampige Road",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.8559516,
+          13.3026477
+        ]
+      },
+      "properties": {
+        "osmId": "node/1818651789",
+        "stationCode": "NTR",
+        "stationName": "Nittur",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3683093,
+          13.2753915
+        ]
+      },
+      "properties": {
+        "osmId": "node/1976851798",
+        "stationCode": "HVL",
+        "stationName": "Honnavalli Road",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.6134466,
+          13.2532244
+        ]
+      },
+      "properties": {
+        "osmId": "node/2266574834",
+        "stationCode": "ARGP",
+        "stationName": "Aralaguppe",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.2499898,
+          13.2270123
+        ]
+      },
+      "properties": {
+        "osmId": "node/3753356903",
+        "stationCode": "HHT",
+        "stationName": "Habhanghatta",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3259959,
+          13.2961129
+        ]
+      },
+      "properties": {
+        "osmId": "node/4838807292",
+        "stationCode": "ADHL",
+        "stationName": "Adihalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.2747202,
+          13.2020757
+        ]
+      },
+      "properties": {
+        "osmId": "node/6085100772",
+        "stationCode": "MUDI",
+        "stationName": "Mududi",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.0087022,
+          13.5502511
+        ]
+      },
+      "properties": {
+        "osmId": "node/1172868014",
+        "stationCode": "DRU",
+        "stationName": "Kadur Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.9670469,
+          13.4814284
+        ]
+      },
+      "properties": {
+        "osmId": "node/1699868072",
+        "stationCode": "BLHI",
+        "stationName": "Bisale Halli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.973015,
+          13.5932294
+        ]
+      },
+      "properties": {
+        "osmId": "node/1923477242",
+        "stationCode": "RRB",
+        "stationName": "Birur Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.9278539,
+          13.4299605
+        ]
+      },
+      "properties": {
+        "osmId": "node/2122590354",
+        "stationCode": "SHYP",
+        "stationName": "Sakharayapatna",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.140481,
+          13.3958245
+        ]
+      },
+      "properties": {
+        "osmId": "node/2269517698",
+        "stationCode": "BVR",
+        "stationName": "Banavar",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.0928931,
+          13.4354386
+        ]
+      },
+      "properties": {
+        "osmId": "node/6089324161",
+        "stationCode": "VNR",
+        "stationName": "Devanur",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.0254157,
+          13.4991629
+        ]
+      },
+      "properties": {
+        "osmId": "node/6089324182",
+        "stationCode": "BLKR",
+        "stationName": "Ballekere",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1398932,
+          14.1238212
+        ]
+      },
+      "properties": {
+        "osmId": "node/718549537",
+        "stationCode": "JRU",
+        "stationName": "Chikjajur Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1309051,
+          14.040202
+        ]
+      },
+      "properties": {
+        "osmId": "node/4597665378",
+        "stationCode": "HLK",
+        "stationName": "Holalkere",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1247676,
+          14.0049563
+        ]
+      },
+      "properties": {
+        "osmId": "node/4597671360",
+        "stationCode": "NLNR",
+        "stationName": "Nulenuru",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1254906,
+          13.9482742
+        ]
+      },
+      "properties": {
+        "osmId": "node/4597673369",
+        "stationCode": "RGI",
+        "stationName": "Ramagiri",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1382645,
+          13.8942929
+        ]
+      },
+      "properties": {
+        "osmId": "node/4597673860",
+        "stationCode": "ABGT",
+        "stationName": "Arabaghatta",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1331193,
+          13.8626439
+        ]
+      },
+      "properties": {
+        "osmId": "node/4597679145",
+        "stationCode": "HSD",
+        "stationName": "Hosadurga Road",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.0587021,
+          13.8117391
+        ]
+      },
+      "properties": {
+        "osmId": "node/4597684205",
+        "stationCode": "SHV",
+        "stationName": "Shivani",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.0102985,
+          13.7310791
+        ]
+      },
+      "properties": {
+        "osmId": "node/4597685294",
+        "stationCode": "AJP",
+        "stationName": "Ajjampura",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.9915923,
+          13.6645854
+        ]
+      },
+      "properties": {
+        "osmId": "node/4597696823",
+        "stationCode": "NVF",
+        "stationName": "Nagavangala",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1744432,
+          14.1345587
+        ]
+      },
+      "properties": {
+        "osmId": "node/4597835200",
+        "stationCode": "CKVD",
+        "stationName": "Chikkandavadi",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.9195682,
+          14.4679807
+        ]
+      },
+      "properties": {
+        "osmId": "node/962987530",
+        "stationCode": "DVG",
+        "stationName": "Davanagere",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.8110476,
+          14.5153541
+        ]
+      },
+      "properties": {
+        "osmId": "node/1467829837",
+        "stationCode": "HRR",
+        "stationName": "Harihar",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.087015,
+          14.2779835
+        ]
+      },
+      "properties": {
+        "osmId": "node/1688172817",
+        "stationCode": "MYK",
+        "stationName": "Mayakonda",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.0336037,
+          14.3303635
+        ]
+      },
+      "properties": {
+        "osmId": "node/3074998903",
+        "stationCode": "KAG",
+        "stationName": "Kodaganuru",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1150208,
+          14.2111076
+        ]
+      },
+      "properties": {
+        "osmId": "node/3075002340",
+        "stationCode": "SLU",
+        "stationName": "Sasalu",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.8521246,
+          14.4989804
+        ]
+      },
+      "properties": {
+        "osmId": "node/3198271987",
+        "stationCode": "AVC",
+        "stationName": "Amaravathi Colony Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.9984603,
+          14.3586454
+        ]
+      },
+      "properties": {
+        "osmId": "node/4597860029",
+        "stationCode": "HNH",
+        "stationName": "Hanumanahalli",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.9645268,
+          14.3996434
+        ]
+      },
+      "properties": {
+        "osmId": "node/6090181905",
+        "stationCode": "THN",
+        "stationName": "Tolahunse",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.6357245,
+          14.625888
+        ]
+      },
+      "properties": {
+        "osmId": "node/654132674",
+        "stationCode": "RNR",
+        "stationName": "Ranebennuru",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.4111439,
+          14.7947529
+        ]
+      },
+      "properties": {
+        "osmId": "node/2554438211",
+        "stationCode": "HVR",
+        "stationName": "Haveri",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.7359556,
+          14.5614215
+        ]
+      },
+      "properties": {
+        "osmId": "node/6091705496",
+        "stationCode": "CLI",
+        "stationName": "Chalgeri",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.5761486,
+          14.6680815
+        ]
+      },
+      "properties": {
+        "osmId": "node/6091738277",
+        "stationCode": "DAD",
+        "stationName": "Devaragudda",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.489622,
+          14.6991545
+        ]
+      },
+      "properties": {
+        "osmId": "node/6091755111",
+        "stationCode": "BYD",
+        "stationName": "Byadgi",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.2500447,
+          15.2588827
+        ]
+      },
+      "properties": {
+        "osmId": "node/654130310",
+        "stationCode": "KNO",
+        "stationName": "Kundgol",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.3595529,
+          15.1245973
+        ]
+      },
+      "properties": {
+        "osmId": "node/1670052496",
+        "stationCode": "GDI",
+        "stationName": "Gudageri",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.2285053,
+          15.3721634
+        ]
+      },
+      "properties": {
+        "osmId": "node/5764377544",
+        "stationCode": "KUG",
+        "stationName": "Kusugal",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.4083606,
+          14.8518571
+        ]
+      },
+      "properties": {
+        "osmId": "node/6091805284",
+        "stationCode": "KJG",
+        "stationName": "Karajgi",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.4011491,
+          14.8872972
+        ]
+      },
+      "properties": {
+        "osmId": "node/6091825109",
+        "stationCode": "KVS",
+        "stationName": "Kalsur",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.4070173,
+          14.9630481
+        ]
+      },
+      "properties": {
+        "osmId": "node/6093141810",
+        "stationCode": "SVNR",
+        "stationName": "Savanur",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.4109841,
+          15.0338879
+        ]
+      },
+      "properties": {
+        "osmId": "node/6093174608",
+        "stationCode": "YLG",
+        "stationName": "Yalavigi",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.3901066,
+          15.0864843
+        ]
+      },
+      "properties": {
+        "osmId": "node/6093176579",
+        "stationCode": "KALS",
+        "stationName": "Kalas",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.3005792,
+          15.2033507
+        ]
+      },
+      "properties": {
+        "osmId": "node/6093198365",
+        "stationCode": "SNH",
+        "stationName": "Saunshi",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.175436,
+          15.3332215
+        ]
+      },
+      "properties": {
+        "osmId": "node/6093245291",
+        "stationCode": "SUBL",
+        "stationName": "Hubballi South",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.1246719,
+          15.3741297
+        ]
+      },
+      "properties": {
+        "osmId": "node/6094397704",
+        "stationCode": "UNK",
+        "stationName": "Unkal",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.1494758,
+          15.3500577
+        ]
+      },
+      "properties": {
+        "osmId": "node/13363029918",
+        "stationCode": "UBL",
+        "stationName": "Hubballi",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.4837568,
+          12.9176571
+        ]
+      },
+      "properties": {
+        "osmId": "node/308062102",
+        "stationCode": "KGI",
+        "stationName": "Kengeri",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3939638,
+          12.8927148
+        ]
+      },
+      "properties": {
+        "osmId": "node/667473810",
+        "stationCode": "CNPA",
+        "stationName": "Channarayapatna",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.8638604,
+          12.9790006
+        ]
+      },
+      "properties": {
+        "osmId": "node/1722803892",
+        "stationCode": "YY",
+        "stationName": "Yediyur",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.2293373,
+          13.1432231
+        ]
+      },
+      "properties": {
+        "osmId": "node/2850694071",
+        "stationCode": "BGPA",
+        "stationName": "Bageshapura",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.2054601,
+          12.9846174
+        ]
+      },
+      "properties": {
+        "osmId": "node/3220285971",
+        "stationCode": "SIGA",
+        "stationName": "Shantigrama",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1173868,
+          13.0033872
+        ]
+      },
+      "properties": {
+        "osmId": "node/3470859796",
+        "stationCode": "HAS",
+        "stationName": "Hassan Junction",
+        "railwayType": "station",
+        "isJunction": true,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0110836,
+          13.0166441
+        ]
+      },
+      "properties": {
+        "osmId": "node/5005536730",
+        "stationCode": "KIGL",
+        "stationName": "Kunigal",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.7331266,
+          12.9682877
+        ]
+      },
+      "properties": {
+        "osmId": "node/5416750422",
+        "stationCode": "BGNR",
+        "stationName": "B.G Nagar",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1600621,
+          13.0533768
+        ]
+      },
+      "properties": {
+        "osmId": "node/6084937213",
+        "stationCode": "KRVL",
+        "stationName": "Koravangala",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.2091164,
+          13.0960741
+        ]
+      },
+      "properties": {
+        "osmId": "node/6085010387",
+        "stationCode": "DUH",
+        "stationName": "Dudda",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9154801,
+          12.9888138
+        ]
+      },
+      "properties": {
+        "osmId": "node/6119025349",
+        "stationCode": "SIDP",
+        "stationName": "Siddapura",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.7583764,
+          12.9694923
+        ]
+      },
+      "properties": {
+        "osmId": "node/6119063199",
+        "stationCode": "ACCI",
+        "stationName": "Adichunchanagiri",
+        "railwayType": "halt",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.5745378,
+          12.9471671
+        ]
+      },
+      "properties": {
+        "osmId": "node/6119257870",
+        "stationCode": "HISE",
+        "stationName": "Hirisave",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3174321,
+          12.9427962
+        ]
+      },
+      "properties": {
+        "osmId": "node/6119316709",
+        "stationCode": "DSVS",
+        "stationName": "Samudhravalli",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.4877726,
+          12.9147883
+        ]
+      },
+      "properties": {
+        "osmId": "node/9051395755",
+        "stationCode": "MLSD",
+        "stationName": "Kengeri Bus Terminal",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.4765784,
+          12.9079105
+        ]
+      },
+      "properties": {
+        "osmId": "node/9051405243",
+        "stationCode": null,
+        "stationName": "Kengeri",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.4982798,
+          12.9243015
+        ]
+      },
+      "properties": {
+        "osmId": "node/9051417969",
+        "stationCode": null,
+        "stationName": "Pattanagere",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.4612877,
+          12.8973539
+        ]
+      },
+      "properties": {
+        "osmId": "node/9919570131",
+        "stationCode": null,
+        "stationName": "Challaghatta",
+        "railwayType": "station",
+        "isJunction": false,
+        "verificationStatus": "VERIFIED_OPEN_DATA",
+        "sourceId": "OSM",
+        "retrievalDate": "2026-12-22T19:18:28.672Z",
+        "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+      }
+    }
+  ]
+}
