@@ -106,6 +106,8 @@ test('ICF, driver interlocks, movement, camera controls and pause', async ({ pag
   await press('v');
   await check(page.locator('#ctrl-cam')).toContainText('CHASE');
   await press('4');
+  await check(page.locator('#views')).toHaveAttribute('data-mode', 'TRACKSIDE');
+  await page.click('#views');
   await page.click('#post');
   await press('Escape');
   await page.click('#restart');
